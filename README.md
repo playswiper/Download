@@ -1,2 +1,101 @@
-# Download
-Download Swiper &amp; Play Offline!
+# Swiper Desktop
+
+<div align="center">
+
+# SWIPER
+
+### Your game. Your desktop. Online or offline.
+
+**[▶ PLAY SWIPER ONLINE](https://playswiper.com)**
+
+[![Download for Windows](https://img.shields.io/badge/DOWNLOAD-WINDOWS%20DESKTOP-77BFFF?style=for-the-badge&logo=windows&logoColor=08111e)](https://github.com/playswiper/Download/releases/latest/download/Swiper-Windows.zip)
+
+**[⬇ Download Swiper for Windows — ZIP](https://github.com/playswiper/Download/releases/latest/download/Swiper-Windows.zip)**
+
+Extract the ZIP folder, open it, and double-click **Swiper.exe**.
+
+</div>
+
+---
+
+## One desktop app. Two ways to play.
+
+Swiper Desktop is a Windows application—not just a website shortcut and not an offline-only clone.
+
+- **Online:** when connected, it opens the real Swiper game at [playswiper.com](https://playswiper.com). Your existing online experience, account sign-in, multiplayer, shop, profiles, and other live services remain part of the website.
+- **Offline:** if there is no internet connection, or the live game cannot be reached, the app automatically opens a built-in, playable local Practice mode. It has its own polished desktop interface and saves your personal best on that computer.
+
+The app does not pretend that online services work offline. Local practice results are not sent to cloud leaderboards, and offline mode does not invent coins, accounts, matches, or friends.
+
+## Download and install
+
+1. Select **Download Swiper for Windows — ZIP** above.
+2. Wait for the ZIP to download.
+3. Right-click the ZIP and choose **Extract All**.
+4. Open the extracted folder.
+5. Double-click **Swiper.exe**.
+
+<details>
+<summary><strong>Windows security note</strong></summary>
+
+This early desktop build is not code-signed. Windows SmartScreen may show an unknown-publisher warning the first time you open it. Only use a build downloaded from this official repository. Do not run the executable from inside the ZIP preview; extract the complete folder first.
+</details>
+
+## Desktop controls
+
+| Key | Action |
+|---|---|
+| **↑** or **W** | Move to the upper lane |
+| **↓** or **S** | Move to the lower lane |
+| **Space** | Pause or resume Practice |
+
+Your offline Practice best is stored locally in the app's computer profile. Clearing app data or using a different Windows profile may reset that local record.
+
+## What needs internet?
+
+| Feature | Internet required? |
+|---|---|
+| Live Swiper game | Yes |
+| Account sign-in and cloud profile | Yes |
+| Multiplayer and matchmaking | Yes |
+| Online shop, coins, and orbs | Yes |
+| Cloud leaderboards | Yes |
+| Built-in offline Practice | No |
+| Local Practice personal best | No |
+
+## Release status
+
+The Windows desktop build is an early release. It is intended for Windows 10/11 x64. The downloadable ZIP contains the executable and the runtime files it needs; keep the extracted files together.
+
+## Apple App Store release preparation
+
+**$1,100 in project funding is needed before Swiper's planned Apple App Store release.**
+
+This is the project's estimated budget for development, device testing, compliance preparation, and release work. It is not an Apple fee and does not guarantee App Store approval. Apple's Developer Program enrollment and any applicable fees are separate and should be confirmed with Apple before release.
+
+The Windows desktop edition and an Apple App Store edition are separate releases. This Windows download does not install an iPhone or iPad app.
+
+## Build from source
+
+Requirements: Node.js 22+ and Windows x64.
+
+```powershell
+git clone https://github.com/playswiper/Download.git
+cd Download
+npm install
+npm start
+npm run build:win
+```
+
+The packaged application is generated in `dist/win-unpacked`. To make a distributable ZIP, compress the contents of that folder—not the folder itself—so that `Swiper.exe` is immediately visible after extraction.
+
+## Official links
+
+- [Play Swiper](https://playswiper.com)
+- [Swiper game repository](https://github.com/playswiper/Swiper)
+- [Download repository and releases](https://github.com/playswiper/Download)
+- [Report a desktop issue](https://github.com/playswiper/Download/issues)
+
+---
+
+*Swiper is an independent game project by playswiper.*
