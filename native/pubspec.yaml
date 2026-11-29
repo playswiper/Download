@@ -1,0 +1,21 @@
+name: swiper
+description: A native Swiper arcade game for Windows, macOS, Linux, and Android.
+publish_to: none
+version: 2.0.0+1
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.0.17
+  url_launcher: ^6.3.2
+  window_manager: ^0.5.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/swiper-icon.svg
