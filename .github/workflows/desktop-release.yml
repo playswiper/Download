@@ -67,12 +67,12 @@ jobs:
           flutter pub get
           dart run flutter_launcher_icons
       - run: cd native && flutter build windows --release
-      - name: Compile Fredoka Swiper installer and uninstaller
+      - name: Compile custom Swiper installer and uninstaller
         shell: pwsh
         run: |
-          choco install innosetup --no-progress -y
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /O"native" "installer\windows\Swiper.iss"
-          if (!(Test-Path "native\Swiper-Windows-Setup.exe")) { throw "Inno Setup did not create native\Swiper-Windows-Setup.exe" }
+          choco install nsis --no-progress -y
+          & "C:\Program Files (x86)\NSIS\makensis.exe" /V3 "installer\windows\Swiper.nsi"
+          if (!(Test-Path "native\Swiper-Windows-Setup.exe")) { throw "Custom NSIS installer did not create native\Swiper-Windows-Setup.exe" }
       - uses: actions/upload-artifact@v4
         with: {name: windows-native, path: native/Swiper-Windows-Setup.exe, if-no-files-found: error}
 
