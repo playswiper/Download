@@ -3,7 +3,7 @@
   window.__swiperNativeOfflineInstalled = true;
   const DB_NAME = 'swiper-native-offline-v1';
   const STORE = 'public-get-cache';
-  const onlineOnly = /\b(shop|store|buy|purchase|multiplayer|quick\s*play|online\s*lobbies?|lobbies|friends?|chat|messages?|calls?|trade|trading|radio|challenge|invite|matchmaking|duel|publish|upload|request)\b/i;
+  const onlineOnly = /\b(shop|store|buy|purchase|multiplayer|quick\s*play|online\s*lobbies?|lobbies|friends?|chat|messages?|calls?|trade|trading|radio|challenge|invite|matchmaking|duel|publish|upload|request|submit|report|sign.?in|sign.?up|log.?in|login|register|password\s*reset)\b/i;
   let connected = navigator.onLine !== false;
 
   function openCache() {
