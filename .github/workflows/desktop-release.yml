@@ -78,7 +78,7 @@ jobs:
             arch: arm64
           - os: macos-15-intel
             arch: x64
-    runs-on: "\${{ matrix.os }}"
+    runs-on: "${{ matrix.os }}"
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -124,11 +124,11 @@ jobs:
           cp native/Swiper-Installer.pkg native/macos-dmg/
           cp "installer/macos/Uninstall Swiper.command" native/macos-dmg/
           chmod +x "native/macos-dmg/Uninstall Swiper.command"
-          hdiutil create -volname Swiper -srcfolder native/macos-dmg -ov -format UDZO "native/Swiper-macOS-\${{ matrix.arch }}.dmg"
+          hdiutil create -volname Swiper -srcfolder native/macos-dmg -ov -format UDZO "native/Swiper-macOS-${{ matrix.arch }}.dmg"
       - uses: actions/upload-artifact@v4
         with:
-          name: "macos-\${{ matrix.arch }}"
-          path: "native/Swiper-macOS-\${{ matrix.arch }}.dmg"
+          name: "macos-${{ matrix.arch }}"
+          path: "native/Swiper-macOS-${{ matrix.arch }}.dmg"
           if-no-files-found: error
 
   linux:
