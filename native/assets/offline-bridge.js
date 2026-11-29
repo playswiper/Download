@@ -134,7 +134,7 @@
     try {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 3500);
-      await nativeFetch('https://www.playswiper.com/favicon.svg?native-check=' + Date.now(), { cache: 'no-store', mode: 'no-cors', signal: controller.signal });
+      await nativeFetch('https://upghyzhawctughyojwpo.supabase.co/rest/v1/?native-check=' + Date.now(), { cache: 'no-store', mode: 'no-cors', signal: controller.signal });
       clearTimeout(timeout);
       setOffline(false);
     } catch (_) { setOffline(true); }
