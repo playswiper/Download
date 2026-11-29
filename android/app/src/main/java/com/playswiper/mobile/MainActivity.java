@@ -17,6 +17,7 @@ public class MainActivity extends Activity {
  private class NativeControls {
   @JavascriptInterface public void exitApp(){runOnUiThread(()->finish());}
   @JavascriptInterface public void setFullscreen(boolean enabled){runOnUiThread(()->applyFullscreen(enabled));}
+  @JavascriptInterface public void openOnline(){runOnUiThread(()->{offlineLoaded=false;webView.loadUrl("https://playswiper.com/?android=1");});}
  }
  @Override public void onCreate(Bundle state){
   super.onCreate(state);
@@ -26,9 +27,11 @@ public class MainActivity extends Activity {
   WebSettings settings=webView.getSettings();settings.setJavaScriptEnabled(true);settings.setDomStorageEnabled(true);settings.setMediaPlaybackRequiresUserGesture(false);
   webView.addJavascriptInterface(new NativeControls(),"SwiperNative");webView.setWebChromeClient(new WebChromeClient());
   webView.setWebViewClient(new WebViewClient(){
+   @Override public void onPageFinished(WebView view,String url){
+    view.evaluateJavascript("window.swiperDesktop={openOnline:()=>SwiperNative.openOnline(),exit:()=>SwiperNative.exitApp(),toggleFullscreen:()=>SwiperNative.setFullscreen(true)};",null);
+   }
    @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest request){
-    String host=request.getUrl().getHost();
-    if(host==null)return false;
+    String host=request.getUrl().getHost();if(host==null)return false;
     return !(host.equals("playswiper.com")||host.equals("www.playswiper.com")||host.endsWith(".playswiper.com")||host.endsWith(".supabase.co")||host.equals("accounts.google.com")||host.equals("appleid.apple.com")||host.equals("github.com"));
    }
    @Override public void onReceivedError(WebView view,WebResourceRequest request,WebResourceError error){
@@ -41,7 +44,7 @@ public class MainActivity extends Activity {
   Button full=makeButton("Full screen",false);full.setOnClickListener(v->applyFullscreen(!fullscreen));
   Button exit=makeButton("Exit",true);exit.setOnClickListener(v->finish());
   dock.addView(full,new LinearLayout.LayoutParams(-2,-2));LinearLayout.LayoutParams ep=new LinearLayout.LayoutParams(-2,-2);ep.leftMargin=dp(8);dock.addView(exit,ep);
-  FrameLayout.LayoutParams dp=new FrameLayout.LayoutParams(-2,-2,Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL);dp.bottomMargin=dp(10);root.addView(dock,dp);
+  FrameLayout.LayoutParams dockParams=new FrameLayout.LayoutParams(-2,-2,Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL);dockParams.bottomMargin=dp(10);root.addView(dock,dockParams);
   setContentView(root);webView.loadUrl("https://playswiper.com/?android=1");
  }
  private Button makeButton(String text,boolean danger){
