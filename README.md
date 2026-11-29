@@ -18,12 +18,21 @@ Extract the ZIP folder, open it, and double-click **Swiper.exe**.
 
 ---
 
+## A desktop launcher built for Swiper
+
+Swiper Desktop opens to a custom, native-app launcher bundled inside the Windows application. **The launcher is not part of the Swiper website** and does not add launcher code to the browser game.
+
+- **Home:** launch online Swiper or local Practice with one click.
+- **Controls center:** view keyboard shortcuts and game-controller inputs.
+- **Settings:** tune animated backgrounds, interface motion, reduced motion, and compact layout.
+- **About:** see what belongs to the desktop app and what requires internet.
+
+The launcher uses a dark, layered interface with animated ambient particles, a custom animated Swiper mark, polished hover states, smooth page transitions, connection status, and locally saved preferences.
+
 ## One desktop app. Two ways to play.
 
-Swiper Desktop is a Windows application—not just a website shortcut and not an offline-only clone.
-
-- **Online:** when connected, it opens the real Swiper game at [playswiper.com](https://playswiper.com). Your existing online experience, account sign-in, multiplayer, shop, profiles, and other live services remain part of the website.
-- **Offline:** if there is no internet connection, or the live game cannot be reached, the app automatically opens a built-in, playable local Practice mode. It has its own polished desktop interface and saves your personal best on that computer.
+- **Online:** opens the real Swiper game at [playswiper.com](https://playswiper.com). Your existing online experience, account sign-in, multiplayer, shop, profiles, and other live services remain part of the website.
+- **Offline:** opens a built-in, playable local Practice mode. It saves your personal best on that computer.
 
 The app does not pretend that online services work offline. Local practice results are not sent to cloud leaderboards, and offline mode does not invent coins, accounts, matches, or friends.
 
@@ -43,24 +52,19 @@ This early desktop build is not code-signed. Windows SmartScreen may show an unk
 
 ## Desktop controls
 
-Swiper Desktop includes native app menus, keyboard shortcuts, clickable lane controls in offline Practice, and game-controller support. The built-in offline Practice interface now has a language selector with **14 languages**: English, Spanish, French, German, Italian, Portuguese, Russian, Arabic, Japanese, Korean, Simplified Chinese, Hindi, Indonesian, and Vietnamese. Your language choice is saved locally on that computer.
-
 | Key / input | Action |
 |---|---|
+| **Ctrl + Shift + H** | Return to the desktop launcher |
+| **Ctrl + Shift + O** | Open the live online game |
+| **Ctrl + Shift + P** | Open local offline Practice |
 | **↑** or **W** | Move to the upper lane |
 | **↓** or **S** | Move to the lower lane |
 | **Space** or **Esc** | Pause or resume offline Practice |
 | **R** | Restart the current offline run |
-| **Ctrl + Shift + O** | Open the live online game |
-| **Ctrl + Shift + P** | Open local offline Practice |
 | **F11** | Toggle fullscreen |
 | **Ctrl + + / - / 0** | Zoom in / out / reset zoom |
 
-**Game controllers:** D-pad or left stick moves between lanes. The A button starts a run, and the Start button pauses or resumes. Controller support is available in the built-in offline Practice mode; online controller support depends on the live game's own controls.
-
-The **Swiper** menu also lets you switch between online play and offline Practice without closing the desktop app. The **Controls** menu lists the main inputs, and **Help** links to the official website and desktop issue tracker.
-
-Your offline Practice best is stored locally in the app's computer profile. Clearing app data or using a different Windows profile may reset that local record.
+**Game controllers:** D-pad or left stick moves between lanes. The A button starts a run, and the Start button pauses or resumes. Controller support is available in built-in offline Practice mode; online controller support depends on the live game's own controls.
 
 ## What needs internet?
 
@@ -71,6 +75,7 @@ Your offline Practice best is stored locally in the app's computer profile. Clea
 | Multiplayer and matchmaking | Yes |
 | Online shop, coins, and orbs | Yes |
 | Cloud leaderboards | Yes |
+| Desktop launcher | No |
 | Built-in offline Practice | No |
 | Local Practice personal best | No |
 
@@ -90,15 +95,15 @@ The Windows desktop edition and an Apple App Store edition are separate releases
 
 Requirements: Node.js 22+ and Windows x64.
 
-```powershell
+\`\`\`powershell
 git clone https://github.com/playswiper/Download.git
 cd Download
 npm install
 npm start
 npm run build:win
-```
+\`\`\`
 
-The packaged application is generated in `dist/win-unpacked`. To make a distributable ZIP, compress the contents of that folder—not the folder itself—so that `Swiper.exe` is immediately visible after extraction.
+The packaged application is generated in \`dist/win-unpacked\`. To make a distributable ZIP, compress the contents of that folder—not the folder itself—so that \`Swiper.exe\` is immediately visible after extraction.
 
 ## Official links
 
