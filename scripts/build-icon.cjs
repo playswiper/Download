@@ -26,7 +26,7 @@ async function main(){
  if(process.platform==="darwin"){
   const iconset=path.join(outputDir,"app.iconset");
   fs.mkdirSync(iconset,{recursive:true});
-  for(const size of [16,32,64,128,256,512]){
+  for(const size of [16,32,128,256,512]){
    const base=await sharp(svg,{density:384}).resize(size,size,{fit:"contain",background:{r:7,g:9,b:13,alpha:1}}).png().toBuffer();
    fs.writeFileSync(path.join(iconset,`icon_${size}x${size}.png`),base);
    if(size<=512){
