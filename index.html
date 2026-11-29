@@ -13,7 +13,10 @@
 :root{color-scheme:dark;--text:#f5f7fb;--blue:#83c2ff}
 *{box-sizing:border-box}
 html,body{min-height:100%;margin:0;background:#000}
-body{min-height:100vh;display:grid;place-items:center;padding:28px;background:#000;color:var(--text);font-family:Fredoka,system-ui,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:42px 28px;background:#000;color:var(--text);font-family:Fredoka,system-ui,sans-serif}
+.page-header{display:flex;align-items:center;justify-content:center;gap:16px;text-align:center}
+.header-icon{width:48px;height:48px;flex:none;color:#83c2ff;filter:drop-shadow(0 4px 14px #287ac766)}
+h1{margin:0;color:#fff;font-size:clamp(29px,5vw,42px);font-weight:700;letter-spacing:-.5px}
 .downloads{width:min(760px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .download{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;border:1px solid var(--card-line);border-radius:24px;background:var(--card-bg);color:var(--text);text-decoration:none;box-shadow:0 14px 40px #0008;transition:transform .18s ease,border-color .18s ease,filter .18s ease}
 .download:hover{transform:translateY(-4px);border-color:var(--card-hover);filter:brightness(1.16)}
@@ -27,11 +30,17 @@ body{min-height:100vh;display:grid;place-items:center;padding:28px;background:#0
 .linux-icon{width:62px;height:62px}
 .android-icon{width:58px;height:68px;object-fit:contain}
 .name{font-size:21px;font-weight:600;letter-spacing:.2px;text-shadow:0 2px 8px #0005}
-@media(max-width:480px){body{padding:18px}.downloads{gap:12px}.download{min-height:158px;padding:16px;border-radius:19px}.icon{width:52px;height:52px}.linux-icon{width:52px;height:52px}.android-icon{width:48px;height:60px}.name{font-size:18px}}
+@media(max-width:480px){body{padding:30px 18px;gap:26px}.page-header{gap:11px}.header-icon{width:39px;height:39px}.downloads{gap:12px}.download{min-height:158px;padding:16px;border-radius:19px}.icon{width:52px;height:52px}.linux-icon{width:52px;height:52px}.android-icon{width:48px;height:60px}.name{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.download{transition:none}.download:hover{transform:none}}
 </style>
 </head>
 <body>
+<header class="page-header">
+<svg class="header-icon" viewBox="0 0 48 48" role="img" aria-label="Download" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 4v25m-9-9 9 9 9-9"/><path d="M8 31v8a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-8"/>
+</svg>
+<h1>Download Swiper</h1>
+</header>
 <main class="downloads" aria-label="Swiper downloads">
 <a class="download windows" href="https://github.com/playswiper/Download/raw/refs/heads/main/downloads/Swiper-Windows.zip" aria-label="Download Swiper for Windows">
 <svg class="icon" viewBox="0 0 48 48" role="img" aria-label="Windows" xmlns="http://www.w3.org/2000/svg"><path fill="#ffffff" d="M3 9.1 21 6.6v16.2H3V9.1Zm21-2.9L45 3v19.8H24V6.2ZM3 25.2h18v16.2L3 38.9V25.2Zm21 0h21V45l-21-3.1V25.2Z"/></svg>
