@@ -2,11 +2,12 @@ const { app, BrowserWindow, Menu, shell, net, ipcMain } = require("electron");
 const path = require("node:path");
 
 const ONLINE_URL = "https://playswiper.com/?desktop=1";
+const APP_NAME = "Swiper";
 let mainWindow;
 let loadingOffline = false;
 
 function isSafeExternal(url) {
-  try { return ["https:", "http:"].includes(new URL(url).protocol); }
+  try { return new URL(url).protocol === "https:"; }
   catch { return false; }
 }
 
@@ -14,6 +15,7 @@ function isTrustedAppUrl(url) {
   try {
     const host = new URL(url).hostname.toLowerCase();
     return host === "playswiper.com" ||
+      host === "www.playswiper.com" ||
       host.endsWith(".playswiper.com") ||
       host === "upghyzhawctughyojwpo.supabase.co" ||
       ["accounts.google.com", "appleid.apple.com", "github.com", "www.facebook.com"].includes(host);
@@ -43,10 +45,11 @@ async function loadOnline() {
 
 function createWindow() {
   mainWindow = new BrowserWindow({
-    width: 1440,
-    height: 920,
-    minWidth: 1050,
-    minHeight: 720,
+    width: 1360,
+    height: 860,
+    minWidth: 960,
+    minHeight: 640,
+    center: true,
     show: false,
     backgroundColor: "#090c12",
     title: "Swiper",
@@ -60,7 +63,10 @@ function createWindow() {
     }
   });
 
-  mainWindow.once("ready-to-show", () => mainWindow.show());
+  mainWindow.once("ready-to-show", () => {
+    mainWindow.show();
+    mainWindow.focus();
+  });
   mainWindow.on("closed", () => { mainWindow = null; });
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     try {
@@ -88,24 +94,52 @@ function createWindow() {
   });
 
   const menu = Menu.buildFromTemplate([
-    { label: "Swiper", submenu: [
-      { label: "Reload online Swiper", click: () => loadOnline() },
-      { label: "Offline practice", click: () => loadOffline("manual") },
-      { type: "separator" },
-      { role: "togglefullscreen" },
-      { role: "quit" }
-    ]},
-    { label: "View", submenu: [
-      { role: "reload" }, { role: "forceReload" }, { type: "separator" },
-      { role: "resetZoom" }, { role: "zoomIn" }, { role: "zoomOut" },
-      { type: "separator" }, { role: "toggleDevTools" }
-    ]}
+    {
+      label: APP_NAME,
+      submenu: [
+        { label: "Play online Swiper", accelerator: "CmdOrCtrl+Shift+O", click: () => loadOnline() },
+        { label: "Offline Practice", accelerator: "CmdOrCtrl+Shift+P", click: () => loadOffline("manual") },
+        { type: "separator" },
+        { label: "Reload current game", accelerator: "CmdOrCtrl+R", click: () => {
+          if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.reload();
+        }},
+        { type: "separator" },
+        { role: "togglefullscreen", accelerator: "F11" },
+        { role: "quit", accelerator: "CmdOrCtrl+Q" }
+      ]
+    },
+    {
+      label: "Controls",
+      submenu: [
+        { label: "Upper lane — ↑ / W / D-pad up", enabled: false },
+        { label: "Lower lane — ↓ / S / D-pad down", enabled: false },
+        { label: "Pause — Space / controller Start", enabled: false },
+        { label: "Restart — R", enabled: false },
+        { type: "separator" },
+        { label: "Zoom in", role: "zoomIn", accelerator: "CmdOrCtrl+=" },
+        { label: "Zoom out", role: "zoomOut", accelerator: "CmdOrCtrl+-" },
+        { label: "Reset zoom", role: "resetZoom", accelerator: "CmdOrCtrl+0" }
+      ]
+    },
+    {
+      label: "Help",
+      submenu: [
+        { label: "Open Swiper website", click: () => shell.openExternal("https://playswiper.com") },
+        { label: "Desktop support and issues", click: () => shell.openExternal("https://github.com/playswiper/Download/issues") },
+        { label: "About Swiper Desktop", click: () => {
+          if (mainWindow && !mainWindow.isDestroyed()) {
+            mainWindow.webContents.executeJavaScript("document.title = 'Swiper Desktop';").catch(() => {});
+          }
+        }}
+      ]
+    }
   ]);
   Menu.setApplicationMenu(menu);
   loadOnline();
 }
 
 ipcMain.on("swiper:open-online", () => loadOnline());
+ipcMain.on("swiper:open-offline", () => loadOffline("manual"));
 
 app.whenReady().then(() => {
   createWindow();
