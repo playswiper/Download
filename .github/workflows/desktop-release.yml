@@ -93,7 +93,8 @@ jobs:
               p=Path(name)
               s=p.read_text()
               if "com.apple.security.network.client" not in s:
-                  s=s.replace("</dict>", "  <key>com.apple.security.network.client</key>' + chr(10) + '  <true/>' + chr(10) + '</dict>")
+                  addition = chr(10).join(["  <key>com.apple.security.network.client</key>", "  <true/>", ""])
+                  s=s.replace("</dict>", addition + "</dict>")
                   p.write_text(s)
           PY
           flutter pub get
@@ -139,8 +140,19 @@ jobs:
           flutter pub get
           dart run flutter_launcher_icons
       - run: cd native && flutter build linux --release
-      - name: Include Swiper desktop icon
-        run: cp native/assets/swiper-icon.png native/build/linux/x64/release/bundle/swiper.png
+      - name: Include Swiper desktop icon and launcher entry
+        run: |
+          cp native/assets/swiper-icon.png native/build/linux/x64/release/bundle/swiper.png
+          cat > native/build/linux/x64/release/bundle/Swiper.desktop <<'EOF'
+          [Desktop Entry]
+          Type=Application
+          Name=Swiper
+          Comment=Play Swiper
+          Exec=swiper
+          Icon=swiper
+          Terminal=false
+          Categories=Game;ArcadeGame;
+          EOF
       - name: Package Linux
         run: tar -czf native/Swiper-Linux-x64.tar.gz -C native/build/linux/x64/release/bundle .
       - uses: actions/upload-artifact@v4
