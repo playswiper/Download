@@ -146,8 +146,14 @@ class _GameSurfaceState extends State<GameSurface> {
         'tables': tables,
       };
       final dir = await getApplicationSupportDirectory();
+      final encoded = const JsonEncoder.withIndent('  ').convert(snapshot);
       final file = File(dir.path + Platform.pathSeparator + 'swiper-offline-data.txt');
-      await file.writeAsString(const JsonEncoder.withIndent('  ').convert(snapshot), flush: true);
+      await file.writeAsString(encoded, flush: true);
+      final documents = await getApplicationDocumentsDirectory();
+      final exportDir = Directory(documents.path + Platform.pathSeparator + 'Swiper');
+      await exportDir.create(recursive: true);
+      final exportFile = File(exportDir.path + Platform.pathSeparator + 'swiper-offline-data.txt');
+      await exportFile.writeAsString(encoded, flush: true);
     } catch (_) {
       // Snapshot refresh must never interrupt a game session.
     } finally {
@@ -185,6 +191,11 @@ connection and are grayed out while offline.
 This is a safe offline reference, not a database backup.
 ''';
       await file.writeAsString(text, flush: true);
+      final documents = await getApplicationDocumentsDirectory();
+      final exportDir = Directory(documents.path + Platform.pathSeparator + 'Swiper');
+      await exportDir.create(recursive: true);
+      final exportFile = File(exportDir.path + Platform.pathSeparator + 'swiper-offline-reference.txt');
+      await exportFile.writeAsString(text, flush: true);
     } catch (_) {}
   }
 
