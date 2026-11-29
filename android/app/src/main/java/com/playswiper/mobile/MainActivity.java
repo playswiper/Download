@@ -48,7 +48,7 @@ public class MainActivity extends Activity {
   setContentView(root);webView.loadUrl("https://playswiper.com/?android=1");
  }
  private Button makeButton(String text,boolean danger){
-  Button b=new Button(this);b.setText(text);b.setTextAllCaps(false);b.setTextSize(13);b.setTypeface(Typeface.DEFAULT,Typeface.BOLD);b.setTextColor(danger?Color.rgb(255,220,225):Color.rgb(237,245,255));
+  Button b=new Button(this);b.setText(text);b.setAllCaps(false);b.setTextSize(13);b.setTypeface(Typeface.DEFAULT,Typeface.BOLD);b.setTextColor(danger?Color.rgb(255,220,225):Color.rgb(237,245,255));
   GradientDrawable bg=new GradientDrawable();bg.setColor(danger?Color.rgb(37,26,30):Color.rgb(21,31,44));bg.setCornerRadius(dp(11));bg.setStroke(dp(1),danger?Color.rgb(84,51,59):Color.rgb(51,68,90));b.setBackground(bg);return b;
  }
  private void applyFullscreen(boolean enabled){
