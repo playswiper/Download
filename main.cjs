@@ -128,9 +128,15 @@ function createWindow() {
         { label: "Desktop support and issues", click: () => shell.openExternal("https://github.com/playswiper/Download/issues") },
         { label: "About Swiper Desktop", click: () => {
           if (mainWindow && !mainWindow.isDestroyed()) {
-            mainWindow.webContents.executeJavaScript("document.title = 'Swiper Desktop';").catch(() => {});
+            dialog.showMessageBox(mainWindow, {
+              type: "info",
+              title: "About Swiper Desktop",
+              message: "Swiper Desktop",
+              detail: `Version ${app.getVersion()}\\nOnline arcade game with built-in offline Practice.\\n\\nOfficial site: https://playswiper.com`,
+              buttons: ["OK"]
+            });
           }
-        }}
+        }}}
       ]
     }
   ]);
