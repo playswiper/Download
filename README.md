@@ -18,17 +18,6 @@ Extract the ZIP folder, open it, and double-click **Swiper.exe**.
 
 ---
 
-## A desktop launcher built for Swiper
-
-Swiper Desktop opens to a custom, native-app launcher bundled inside the Windows application. **The launcher is not part of the Swiper website** and does not add launcher code to the browser game.
-
-- **Home:** launch online Swiper or local Practice with one click.
-- **Controls center:** view keyboard shortcuts and game-controller inputs.
-- **Settings:** tune animated backgrounds, interface motion, reduced motion, and compact layout.
-- **About:** see what belongs to the desktop app and what requires internet.
-
-The launcher uses a dark, layered interface with animated ambient particles, a custom animated Swiper mark, polished hover states, smooth page transitions, connection status, and locally saved preferences.
-
 ## One desktop app. Two ways to play.
 
 - **Online:** opens the real Swiper game at [playswiper.com](https://playswiper.com). Your existing online experience, account sign-in, multiplayer, shop, profiles, and other live services remain part of the website.
@@ -54,7 +43,6 @@ This early desktop build is not code-signed. Windows SmartScreen may show an unk
 
 | Key / input | Action |
 |---|---|
-| **Ctrl + Shift + H** | Return to the desktop launcher |
 | **Ctrl + Shift + O** | Open the live online game |
 | **Ctrl + Shift + P** | Open local offline Practice |
 | **↑** or **W** | Move to the upper lane |
@@ -81,7 +69,7 @@ This early desktop build is not code-signed. Windows SmartScreen may show an unk
 
 ## Release status
 
-The Windows desktop build is an early release (version 1.0.1). It is intended for Windows 10/11 x64. The downloadable ZIP contains the executable and the runtime files it needs; keep the extracted files together.
+The Windows desktop build is an early release (version 1.0.1). It opens the online Swiper game directly and falls back to local Practice when the connection is unavailable. It is intended for Windows 10/11 x64. The downloadable ZIP contains the executable and the runtime files it needs; keep the extracted files together.
 
 ## Apple App Store release preparation
 
