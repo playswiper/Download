@@ -5,7 +5,8 @@ Swiper is a native Flutter application. The interface, animation system, and off
 ## Downloads
 
 - [Windows 10/11 (x64)](downloads/Swiper-Windows.zip)
-- [macOS (native DMG built on the macOS runner)](downloads/Swiper-macOS.dmg)
+- [macOS Apple Silicon](downloads/Swiper-macOS-arm64.dmg)
+- [macOS Intel](downloads/Swiper-macOS-x64.dmg)
 - [Linux x64](downloads/Swiper-Linux-x64.tar.gz)
 - [Android APK](downloads/Swiper-Android.apk)
 
