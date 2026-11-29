@@ -1,46 +1,94 @@
-name: Build and publish Swiper Desktop for Windows
-
+name: Build Swiper for every platform
 on:
   push:
     branches: [main]
+    paths-ignore: ["downloads/**"]
   workflow_dispatch:
-
 permissions:
   contents: write
-
 jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - name: Check out desktop source
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install desktop dependencies
-        run: npm install --no-audit --no-fund
-      - name: Package Windows x64 application
-        run: npm run build:win
-      - name: Create extract-and-run ZIP
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:win
+      - name: Zip Windows app
         shell: pwsh
         run: |
-          $source = "dist/win-unpacked"
-          $zip = "dist/Swiper-Windows.zip"
-          if (!(Test-Path "$source/Swiper.exe")) { throw "Swiper.exe was not produced." }
-          Compress-Archive -Path "$source/*" -DestinationPath $zip -Force
-      - name: Upload ZIP build artifact
-        uses: actions/upload-artifact@v4
+          if (!(Test-Path "dist/win-unpacked/Swiper.exe")) { throw "Swiper.exe was not produced." }
+          Compress-Archive -Path "dist/win-unpacked/*" -DestinationPath "dist/Swiper-Windows.zip" -CompressionLevel Optimal
+      - uses: actions/upload-artifact@v4
+        with: {name: windows-downloads, path: dist/Swiper-Windows.zip, if-no-files-found: error}
+  macos:
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix: {arch: [x64, arm64]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:icon
+      - run: npx electron-builder --mac dmg --${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
         with:
-          name: Swiper-Windows
-          path: dist/Swiper-Windows.zip
+          name: macos-${{ matrix.arch }}
+          path: dist/*.dmg
           if-no-files-found: error
-      - name: Publish latest Windows release
-        uses: softprops/action-gh-release@v2
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:linux
+      - uses: actions/upload-artifact@v4
         with:
-          tag_name: desktop-build-${{ github.run_number }}
-          name: Swiper Desktop · Build ${{ github.run_number }}
-          target_commitish: main
-          make_latest: true
-          generate_release_notes: true
-          files: dist/Swiper-Windows.zip
+          name: linux-downloads
+          path: |
+            dist/*.AppImage
+            dist/*.deb
+          if-no-files-found: error
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "17"}
+      - uses: android-actions/setup-android@v3
+      - name: Build Android APK
+        run: |
+          cd android
+          gradle --no-daemon assembleDebug
+          mkdir -p ../dist
+          cp app/build/outputs/apk/debug/app-debug.apk ../dist/Swiper-Android.apk
+      - uses: actions/upload-artifact@v4
+        with: {name: android-downloads, path: dist/Swiper-Android.apk, if-no-files-found: error}
+  publish-downloads:
+    needs: [windows, macos, linux, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 0}
+      - uses: actions/download-artifact@v4
+        with: {path: downloads, merge-multiple: true}
+      - name: Normalize download names
+        run: |
+          mkdir -p downloads
+          find downloads -type f -name '*.dmg' -exec sh -c 'for f do case "$f" in *arm64*) mv "$f" downloads/Swiper-macOS-arm64.dmg ;; *x64*) mv "$f" downloads/Swiper-macOS-x64.dmg ;; esac; done' sh {} +
+          find downloads -type f -name '*.AppImage' -exec mv {} downloads/Swiper-Linux-x64.AppImage \;
+          find downloads -type f -name '*.deb' -exec mv {} downloads/Swiper-Linux-x64.deb \;
+          test -f downloads/Swiper-Windows.zip
+          test -f downloads/Swiper-Android.apk
+      - name: Commit direct downloads to main (no Releases)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads/
+          git commit -m "Publish latest Swiper downloads [skip ci]" || exit 0
+          git push origin main
