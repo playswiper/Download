@@ -1,11 +1,11 @@
 # Swiper — Native apps
 
-Swiper is being rebuilt as a native Flutter application. The interface, animation system, and offline Practice game are written in Dart/Flutter rather than Electron or a hosted HTML page.
+Swiper is a native Flutter application. The interface, animation system, and offline Practice game are written in Dart/Flutter rather than Electron or a hosted HTML page.
 
 ## Downloads
 
 - [Windows 10/11 (x64)](downloads/Swiper-Windows.zip)
-- [macOS (native desktop DMG from the macOS runner)](downloads/Swiper-macOS.dmg)
+- [macOS (native DMG built on the macOS runner)](downloads/Swiper-macOS.dmg)
 - [Linux x64](downloads/Swiper-Linux-x64.tar.gz)
 - [Android APK](downloads/Swiper-Android.apk)
 
