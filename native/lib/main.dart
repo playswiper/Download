@@ -290,7 +290,7 @@ class ArenaPainter extends CustomPainter {
     }
     final runner = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(s.width * .19, ys[lane]), width: 30, height: 30), const Radius.circular(8));
     c.drawRRect(runner, Paint()..color = blue);
-    c.drawRRect(runner.inflate(7), Paint()..color = blue.withOpacity(.12), style: PaintingStyle.stroke..strokeWidth = 2);
+    c.drawRRect(runner.inflate(7), Paint()..color = blue.withOpacity(.12)..style = PaintingStyle.stroke..strokeWidth = 2);
     final pulse = .5 + .5 * math.sin(elapsed * 3.2);
     c.drawCircle(Offset(s.width * .19, ys[lane]), 25 + pulse * 5,
       Paint()..color = blue.withOpacity(.06 + pulse * .04));
