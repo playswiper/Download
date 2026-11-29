@@ -132,7 +132,7 @@ function createWindow() {
               type: "info",
               title: "About Swiper Desktop",
               message: "Swiper Desktop",
-              detail: `Version ${app.getVersion()}\\nOnline arcade game with built-in offline Practice.\\n\\nOfficial site: https://playswiper.com`,
+              detail: `Version ${app.getVersion()}\nOnline arcade game with built-in offline Practice.\n\nOfficial site: https://playswiper.com`,
               buttons: ["OK"]
             });
           }
