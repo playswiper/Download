@@ -23,7 +23,8 @@
       "main.cjs",
       "preload.cjs",
       "offline.html",
-      "package.json"
+      "package.json",
+      "swiper-icon.svg"
     ],
     "win": {
       "target": [
