@@ -62,6 +62,12 @@ The **Swiper** menu also lets you switch between online play and offline Practic
 
 Your offline Practice best is stored locally in the app's computer profile. Clearing app data or using a different Windows profile may reset that local record.
 
+
+
+### Animated desktop experience
+
+The offline Practice screen includes an animated ambient particle field, animated panel entrances, responsive button highlights, smooth eased lane switching, glowing player and obstacle effects, obstacle motion trails, particle bursts when switching lanes and on collisions, and a milestone celebration every 10 seconds. A **Visual experience** panel lets players toggle the animated background and gameplay effects independently, or enable Reduced motion. These preferences are saved locally. The ambient scene continues animating on the idle screen and pauses its animation loop when the app window is hidden.
+
 ## What needs internet?
 
 | Feature | Internet required? |
