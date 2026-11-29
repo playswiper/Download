@@ -43,7 +43,7 @@ This early desktop build is not code-signed. Windows SmartScreen may show an unk
 
 ## Desktop controls
 
-Swiper Desktop includes native app menus, keyboard shortcuts, clickable lane controls in offline Practice, and game-controller support. The built-in offline Practice interface now has a language selector with **41 languages**: English, Spanish, French, German, Italian, Portuguese, Russian, Arabic, Japanese, Korean, Simplified Chinese, Hindi, Indonesian, Vietnamese, Dutch, Polish, Turkish, Swedish, Norwegian, Danish, Finnish, Greek, Hebrew, Thai, Bengali, Urdu, Persian, Malay, Filipino, Ukrainian, Czech, Slovak, Romanian, Hungarian, Bulgarian, Croatian, Serbian, Swahili, Afrikaans, Catalan, and Traditional Chinese. The language list is bundled in the app, works offline, and remembers the selected language on that computer. Your language choice is saved locally on that computer.
+Swiper Desktop includes native app menus, keyboard shortcuts, clickable lane controls in offline Practice, and game-controller support. The built-in offline Practice interface now has a language selector with **14 languages**: English, Spanish, French, German, Italian, Portuguese, Russian, Arabic, Japanese, Korean, Simplified Chinese, Hindi, Indonesian, and Vietnamese. Your language choice is saved locally on that computer.
 
 | Key / input | Action |
 |---|---|
@@ -61,12 +61,6 @@ Swiper Desktop includes native app menus, keyboard shortcuts, clickable lane con
 The **Swiper** menu also lets you switch between online play and offline Practice without closing the desktop app. The **Controls** menu lists the main inputs, and **Help** links to the official website and desktop issue tracker.
 
 Your offline Practice best is stored locally in the app's computer profile. Clearing app data or using a different Windows profile may reset that local record.
-
-
-
-### Animated desktop experience
-
-The offline Practice screen includes an animated ambient particle field, animated panel entrances, responsive button highlights, smooth eased lane switching, glowing player and obstacle effects, obstacle motion trails, particle bursts when switching lanes and on collisions, and a milestone celebration every 10 seconds. A **Visual experience** panel lets players toggle the animated background and gameplay effects independently, or enable Reduced motion. These preferences are saved locally. The ambient scene continues animating on the idle screen and pauses its animation loop when the app window is hidden.
 
 ## What needs internet?
 
