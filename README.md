@@ -63,7 +63,6 @@ This early desktop build is not code-signed. Windows SmartScreen may show an unk
 | Multiplayer and matchmaking | Yes |
 | Online shop, coins, and orbs | Yes |
 | Cloud leaderboards | Yes |
-| Desktop launcher | No |
 | Built-in offline Practice | No |
 | Local Practice personal best | No |
 
