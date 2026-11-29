@@ -53,7 +53,7 @@ function createWindow() {
     show: false,
     backgroundColor: "#07090d",
     title: "Swiper",
-    icon: path.join(__dirname, "swiper-icon.svg"),
+    icon: path.join(__dirname, "build", "app.ico"),
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, "preload.cjs"),
