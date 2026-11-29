@@ -60,10 +60,12 @@ class _GameSurfaceState extends State<GameSurface> {
   Future<String> _injectOfflineBridge(String html) async {
     final bridge = await rootBundle.loadString('assets/offline-bridge.js');
     final payload = '<style>.swiper-offline-disabled{opacity:.30!important;filter:grayscale(1)!important;cursor:not-allowed!important;pointer-events:none!important}</style><script>$bridge</script>';
-    final index = html.toLowerCase().lastIndexOf('</body>');
-    return index >= 0
-        ? html.substring(0, index) + payload + html.substring(index)
-        : html + payload;
+    final head = html.toLowerCase().indexOf('<head');
+    if (head >= 0) {
+      final start = html.indexOf('>', head);
+      if (start >= 0) return html.substring(0, start + 1) + payload + html.substring(start + 1);
+    }
+    return payload + html;
   }
 
   Future<void> _writeOfflineReference() async {
