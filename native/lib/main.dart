@@ -8,7 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:webview_core/webview_core.dart';
 import 'package:window_manager/window_manager.dart';
 
-const _gameUrl = 'https://raw.githubusercontent.com/playswiper/Swiper/main/index.html';
+const _gameUrl = 'https://www.playswiper.com/';
 const _gameOrigin = 'https://www.playswiper.com/';
 
 Future<void> main() async {
