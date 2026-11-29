@@ -94,7 +94,6 @@ class _GameSurfaceState extends State<GameSurface> {
       final request = await client.getUrl(Uri.parse(baseUrl + '/rest/v1/' + table + '?' + query))
           .timeout(const Duration(seconds: 6));
       request.headers.set('apikey', key);
-      request.headers.set(HttpHeaders.authorizationHeader, 'Bearer ' + key);
       request.headers.set(HttpHeaders.acceptHeader, 'application/json');
       final response = await request.close().timeout(const Duration(seconds: 7));
       if (response.statusCode != HttpStatus.ok) return null;
