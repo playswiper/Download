@@ -8,10 +8,10 @@
 
 **[▶ PLAY SWIPER ONLINE](https://playswiper.com)**
 
-[![Windows](https://img.shields.io/badge/Windows-Download-77BFFF?style=for-the-badge&logo=windows&logoColor=08111e)](downloads/Swiper-Windows.zip)
-[![macOS](https://img.shields.io/badge/macOS-Download-9AA8BA?style=for-the-badge&logo=apple&logoColor=08111e)](downloads/Swiper-macOS-arm64.dmg)
-[![Linux](https://img.shields.io/badge/Linux-Download-EAC36F?style=for-the-badge&logo=linux&logoColor=08111e)](downloads/Swiper-Linux-x64.AppImage)
-[![Android](https://img.shields.io/badge/Android-Download-77D6A5?style=for-the-badge&logo=android&logoColor=08111e)](downloads/Swiper-Android.apk)
+[![Windows](https://img.shields.io/badge/Windows-Download-77BFFF?style=for-the-badge&logo=windows&logoColor=08111e)](https://github.com/playswiper/Download/raw/refs/heads/main/downloads/Swiper-Windows.zip)
+[![macOS](https://img.shields.io/badge/macOS-Download-9AA8BA?style=for-the-badge&logo=apple&logoColor=08111e)](https://github.com/playswiper/Download/raw/refs/heads/main/downloads/Swiper-macOS-arm64.dmg)
+[![Linux](https://img.shields.io/badge/Linux-Download-EAC36F?style=for-the-badge&logo=linux&logoColor=08111e)](https://github.com/playswiper/Download/raw/refs/heads/main/downloads/Swiper-Linux-x64.AppImage)
+[![Android](https://img.shields.io/badge/Android-Download-77D6A5?style=for-the-badge&logo=android&logoColor=08111e)](https://github.com/playswiper/Download/raw/refs/heads/main/downloads/Swiper-Android.apk)
 
 **[Open the download center source](index.html)**
 
@@ -21,16 +21,16 @@
 
 ## Download Swiper
 
-The repository's `index.html` is the official download center. It lists the current installers for every supported platform. Build files are committed to the `downloads/` folder by GitHub Actions. **This project does not publish GitHub Releases.**
+The repository's `index.html` is the official download center. It lists the current installers for every supported platform. Build files are stored in the `downloads/` folder using Git LFS and published by GitHub Actions. **This project does not publish GitHub Releases.**
 
 | Platform | Download | Format |
 |---|---|---|
-| Windows 10/11, x64 | [Swiper for Windows](downloads/Swiper-Windows.zip) | ZIP |
-| macOS Apple Silicon | [Swiper for Apple Silicon](downloads/Swiper-macOS-arm64.dmg) | DMG |
-| macOS Intel | [Swiper for Intel Mac](downloads/Swiper-macOS-x64.dmg) | DMG |
-| Linux x64 | [Swiper AppImage](downloads/Swiper-Linux-x64.AppImage) | AppImage |
-| Debian / Ubuntu x64 | [Swiper DEB](downloads/Swiper-Linux-x64.deb) | DEB |
-| Android 8.0+ | [Swiper Android](downloads/Swiper-Android.apk) | APK |
+| Windows 10/11, x64 | [Swiper for Windows](https://github.com/playswiper/Download/raw/refs/heads/main/downloads/Swiper-Windows.zip) | ZIP |
+| macOS Apple Silicon | [Swiper for Apple Silicon](https://github.com/playswiper/Download/raw/refs/heads/main/downloads/Swiper-macOS-arm64.dmg) | DMG |
+| macOS Intel | [Swiper for Intel Mac](https://github.com/playswiper/Download/raw/refs/heads/main/downloads/Swiper-macOS-x64.dmg) | DMG |
+| Linux x64 | [Swiper AppImage](https://github.com/playswiper/Download/raw/refs/heads/main/downloads/Swiper-Linux-x64.AppImage) | AppImage |
+| Debian / Ubuntu x64 | [Swiper DEB](https://github.com/playswiper/Download/raw/refs/heads/main/downloads/Swiper-Linux-x64.deb) | DEB |
+| Android 8.0+ | [Swiper Android](https://github.com/playswiper/Download/raw/refs/heads/main/downloads/Swiper-Android.apk) | APK |
 
 If a file link is not present yet, open the repository's **Actions** tab and check the latest **Build Swiper for every platform** run. The workflow publishes the files after all platform builds pass.
 
