@@ -66,7 +66,12 @@
     if (req.method !== 'GET' || !tableFor(url)) return nativeFetch(req);
 
     if (!connected || navigator.onLine === false) {
-      const saved = await getCached(req.url);
+      let saved = await getCached(req.url);
+      if (!saved && tableFor(url) === 'swipe_scores' && url.searchParams.has('mode')) {
+        const allModes = new URL(url.href);
+        allModes.searchParams.delete('mode');
+        saved = await getCached(allModes.href);
+      }
       if (saved) { try { return cachedResponse(saved, url); } catch (_) {} }
     }
     try {
@@ -77,7 +82,12 @@
       }
       return response;
     } catch (error) {
-      const saved = await getCached(req.url);
+      let saved = await getCached(req.url);
+      if (!saved && tableFor(url) === 'swipe_scores' && url.searchParams.has('mode')) {
+        const allModes = new URL(url.href);
+        allModes.searchParams.delete('mode');
+        saved = await getCached(allModes.href);
+      }
       if (saved) { try { return cachedResponse(saved, url); } catch (_) {} }
       throw error;
     }
