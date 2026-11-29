@@ -1,103 +1,118 @@
-# Swiper Desktop
+# Swiper — All-platform downloads
 
 <div align="center">
 
 # SWIPER
 
-### Your game. Your desktop. Online or offline.
+### One game. Every device.
 
 **[▶ PLAY SWIPER ONLINE](https://playswiper.com)**
 
-[![Download for Windows](https://img.shields.io/badge/DOWNLOAD-WINDOWS%20DESKTOP-77BFFF?style=for-the-badge&logo=windows&logoColor=08111e)](https://github.com/playswiper/Download/releases/latest/download/Swiper-Windows.zip)
+[![Windows](https://img.shields.io/badge/Windows-Download-77BFFF?style=for-the-badge&logo=windows&logoColor=08111e)](downloads/Swiper-Windows.zip)
+[![macOS](https://img.shields.io/badge/macOS-Download-9AA8BA?style=for-the-badge&logo=apple&logoColor=08111e)](downloads/Swiper-macOS-arm64.dmg)
+[![Linux](https://img.shields.io/badge/Linux-Download-EAC36F?style=for-the-badge&logo=linux&logoColor=08111e)](downloads/Swiper-Linux-x64.AppImage)
+[![Android](https://img.shields.io/badge/Android-Download-77D6A5?style=for-the-badge&logo=android&logoColor=08111e)](downloads/Swiper-Android.apk)
 
-**[⬇ Download Swiper for Windows — ZIP](https://github.com/playswiper/Download/releases/latest/download/Swiper-Windows.zip)**
-
-Extract the ZIP folder, open it, and double-click **Swiper.exe**.
+**[Open the full download page](https://playswiper.github.io/Download/)**
 
 </div>
 
 ---
 
-## One desktop app. Two ways to play.
+## Download Swiper
 
-- **Online:** opens the real Swiper game at [playswiper.com](https://playswiper.com). Your existing online experience, account sign-in, multiplayer, shop, profiles, and other live services remain part of the website.
-- **Offline:** opens a built-in, playable local Practice mode. It saves your personal best on that computer.
+The repository's `index.html` is the official download center. It lists the current installers for every supported platform. Build files are committed to the `downloads/` folder by GitHub Actions. **This project does not publish GitHub Releases.**
 
-The app does not pretend that online services work offline. Local practice results are not sent to cloud leaderboards, and offline mode does not invent coins, accounts, matches, or friends.
+| Platform | Download | Format |
+|---|---|---|
+| Windows 10/11, x64 | [Swiper for Windows](downloads/Swiper-Windows.zip) | ZIP |
+| macOS Apple Silicon | [Swiper for Apple Silicon](downloads/Swiper-macOS-arm64.dmg) | DMG |
+| macOS Intel | [Swiper for Intel Mac](downloads/Swiper-macOS-x64.dmg) | DMG |
+| Linux x64 | [Swiper AppImage](downloads/Swiper-Linux-x64.AppImage) | AppImage |
+| Debian / Ubuntu x64 | [Swiper DEB](downloads/Swiper-Linux-x64.deb) | DEB |
+| Android 8.0+ | [Swiper Android](downloads/Swiper-Android.apk) | APK |
 
-## Download and install
+If a file link is not present yet, open the repository's **Actions** tab and check the latest **Build Swiper for every platform** run. The workflow publishes the files after all platform builds pass.
 
-1. Select **Download Swiper for Windows — ZIP** above.
-2. Wait for the ZIP to download.
-3. Right-click the ZIP and choose **Extract All**.
-4. Open the extracted folder.
-5. Double-click **Swiper.exe**.
+## App features
 
-<details>
-<summary><strong>Windows security note</strong></summary>
+- **Online:** opens the live game at [playswiper.com](https://playswiper.com), including the website's supported sign-in and online game features.
+- **Offline desktop practice:** Windows, macOS, and Linux desktop builds include a local Practice mode if the network is unavailable.
+- **Android:** a native Android WebView app opens the live Swiper website and falls back to the bundled local Practice page if the initial connection fails.
+- **Fullscreen and exit:** desktop builds have a dark bottom control dock; Android has a native bottom dock with Full screen and Exit controls.
 
-This desktop build is currently unsigned, so Windows may identify its publisher as **Unknown** and show a SmartScreen warning. The Swiper logo is included as the app icon, but an icon cannot establish publisher identity. To show a verified publisher name and reduce security warnings, the release must be digitally signed with a trusted Windows code-signing certificate, and the signature must remain valid. New certificates and downloads can still receive SmartScreen warnings until reputation is established. Only use a build downloaded from this official repository. Do not run the executable from inside the ZIP preview; extract the complete folder first.
-</details>
+Offline Practice records stay on the device and are not uploaded to online leaderboards.
+
+## Install
+
+### Windows
+1. Download the Windows ZIP.
+2. Extract the entire ZIP folder.
+3. Open the extracted folder and run `Swiper.exe`.
+
+### macOS
+1. Download the DMG matching your Mac (Apple Silicon or Intel).
+2. Open the DMG and move Swiper to Applications.
+3. On first launch, macOS may require approval because the app is not signed and notarized with an Apple Developer identity.
+
+### Linux
+- **AppImage:** download, then run `chmod +x Swiper-Linux-x64.AppImage` and launch it.
+- **Debian / Ubuntu:** install the DEB with your package manager or `sudo apt install ./Swiper-Linux-x64.deb`.
+
+### Android
+1. Download `Swiper-Android.apk` on the Android device.
+2. Open the APK and approve installation from that source if Android asks.
+3. Launch Swiper.
+
+The Android APK is a debug-signed build for direct testing. It is not a Play Store release.
 
 ## Desktop controls
 
-| Key / input | Action |
+| Input | Action |
 |---|---|
-| **Ctrl + Shift + O** | Open the live online game |
-| **Ctrl + Shift + P** | Open local offline Practice |
-| **↑** or **W** | Move to the upper lane |
-| **↓** or **S** | Move to the lower lane |
-| **Space** or **Esc** | Pause or resume offline Practice |
-| **R** | Restart the current offline run |
+| **↑ / W** | Upper lane |
+| **↓ / S** | Lower lane |
+| **Space** | Pause / resume offline Practice |
+| **R** | Restart offline Practice |
 | **F11** | Toggle fullscreen |
-| **Ctrl + + / - / 0** | Zoom in / out / reset zoom |
-
-**Game controllers:** D-pad or left stick moves between lanes. The A button starts a run, and the Start button pauses or resumes. Controller support is available in built-in offline Practice mode; online controller support depends on the live game's own controls.
-
-## What needs internet?
-
-| Feature | Internet required? |
-|---|---|
-| Live Swiper game | Yes |
-| Account sign-in and cloud profile | Yes |
-| Multiplayer and matchmaking | Yes |
-| Online shop, coins, and orbs | Yes |
-| Cloud leaderboards | Yes |
-| Built-in offline Practice | No |
-| Local Practice personal best | No |
-
-## Release status
-
-The Windows desktop build is an early release (version 1.0.1). It opens the online Swiper game directly and falls back to local Practice when the connection is unavailable. It is intended for Windows 10/11 x64. The downloadable ZIP contains the executable and the runtime files it needs; keep the extracted files together.
-
-## Apple App Store release preparation
-
-**$1,100 in project funding is needed before Swiper's planned Apple App Store release.**
-
-This is the project's estimated budget for development, device testing, compliance preparation, and release work. It is not an Apple fee and does not guarantee App Store approval. Apple's Developer Program enrollment and any applicable fees are separate and should be confirmed with Apple before release.
-
-The Windows desktop edition and an Apple App Store edition are separate releases. This Windows download does not install an iPhone or iPad app.
+| **Ctrl + Shift + O** | Open online Swiper |
+| **Ctrl + Shift + P** | Open offline Practice |
+| **Ctrl + Q** | Exit |
 
 ## Build from source
 
-Requirements: Node.js 22+ and Windows x64.
+Requirements: Node.js 22+.
 
-\`\`\`powershell
+```bash
 git clone https://github.com/playswiper/Download.git
 cd Download
 npm install
 npm start
-npm run build:win
-\`\`\`
+```
 
-The packaged application is generated in \`dist/win-unpacked\`. To make a distributable ZIP, compress the contents of that folder—not the folder itself—so that \`Swiper.exe\` is immediately visible after extraction.
+Desktop package commands:
+
+```bash
+npm run build:win
+npm run build:mac
+npm run build:linux
+```
+
+Android requirements: Android SDK platform 35, Android build tools 35, Java 17, and Gradle 8.9.
+
+```bash
+cd android
+gradle assembleDebug
+```
+
+The cross-platform GitHub Actions workflow builds each target and commits the resulting installers into `downloads/`. It does not create tags or GitHub Releases. The Windows app is currently unsigned, and the macOS app is not signed or notarized; operating systems may display security warnings on first launch.
 
 ## Official links
 
 - [Play Swiper](https://playswiper.com)
-- [Swiper game repository](https://github.com/playswiper/Swiper)
-- [Download repository and releases](https://github.com/playswiper/Download)
-- [Report a desktop issue](https://github.com/playswiper/Download/issues)
+- [Browser game repository](https://github.com/playswiper/Swiper)
+- [Download repository](https://github.com/playswiper/Download)
+- [Report an issue](https://github.com/playswiper/Download/issues)
 
 ---
 
