@@ -59,6 +59,25 @@ h1{margin:0;color:#fff;font-size:clamp(29px,5vw,42px);font-weight:700;letter-spa
 <span class="name">Android</span>
 </a>
 </main>
-<style id="swiper-adsterra-style">.swiper-adsterra{box-sizing:border-box;width:min(100%,980px);margin:24px auto 16px;padding:12px;border:1px solid #263241;border-radius:15px;background:#090d13;color:#8793a3;text-align:center;clear:both}.swiper-adsterra-label{display:block;margin:0 0 9px;font:600 10px Fredoka,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#718096}.swiper-adsterra-native,.swiper-adsterra-display{display:flex;justify-content:center;align-items:center;min-height:50px;overflow:hidden}.swiper-adsterra-desktop{display:none}@media(min-width:760px){.swiper-adsterra-desktop{display:flex}.swiper-adsterra-mobile{display:none}}@media(max-width:759px){.swiper-adsterra{width:calc(100% - 24px);margin:18px auto 12px;padding:9px}}</style><script id="swiper-adsterra-loader">(()=>{if(window.__swiperAdsterraLoaded)return;window.__swiperAdsterraLoaded=true;const r=document.createElement('section');r.className='swiper-adsterra';r.innerHTML='<span class="swiper-adsterra-label">Sponsored</span><div class="swiper-adsterra-native"></div><div class="swiper-adsterra-display swiper-adsterra-desktop"></div><div class="swiper-adsterra-display swiper-adsterra-mobile"></div>';const m=document.querySelector('main')||document.body;m.insertAdjacentElement('afterend',r);const n=document.createElement('script');n.async=true;n.setAttribute('fetchpriority','high');n.setAttribute('data-cfasync','false');n.src='https://bauval.org/21/dd52ce95f9c489993402ccbad0d787d1';r.querySelector('.swiper-adsterra-native').appendChild(n);const add=(host,key,w,h)=>{const c=document.createElement('script');c.text='window.atOptions={key:'+JSON.stringify(key)+',format:"iframe",height:'+h+',width:'+w+',params:{}};';host.appendChild(c);const s=document.createElement('script');s.async=false;s.setAttribute('data-cfasync','false');s.src='https://bauval.org/22/'+key;host.appendChild(s)};add(r.querySelector('.swiper-adsterra-desktop'),'0be903322ed929f9dec1d91cb395094d',300,250);add(r.querySelector('.swiper-adsterra-mobile'),'2313201feb92773bca3c23f1e7c1f220',320,50);})();</script>
+<style id="swiper-adsterra-style">
+.swiper-adsterra{box-sizing:border-box;display:block;position:relative;width:min(100% - 24px,980px);margin:18px auto;padding:10px 12px;border:1px solid #34445b;border-radius:14px;background:#090d13;color:#c3cedc;text-align:center;clear:both;overflow:visible;isolation:isolate}
+.swiper-adsterra-label{display:block;margin:0 0 5px;color:#f0cc7b;font:700 10px Fredoka,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.swiper-adsterra-warning{display:block;margin:0 auto 8px;max-width:700px;color:#e5b879;font:500 10px/1.4 Fredoka,system-ui,sans-serif}
+.swiper-adsterra-slot{display:flex;align-items:center;justify-content:center;width:320px;max-width:100%;min-height:50px;margin:0 auto;overflow:visible}
+.swiper-adsterra-slot iframe{display:block;max-width:100%;border:0}
+@media(max-width:420px){.swiper-adsterra{padding:9px 7px;margin:14px auto}.swiper-adsterra-warning{font-size:9px}}
+</style>
+<script id="swiper-adsterra-loader">
+(()=>{if(window.__swiperAdsterraLoaded)return;window.__swiperAdsterraLoaded=true;
+const warning="Third-party ad — external advertisers are not verified by Swiper. Be cautious with downloads, offers, payment requests, and personal information.",key='2313201feb92773bca3c23f1e7c1f220';
+const make=()=>{const section=document.createElement('aside');section.className='swiper-adsterra';section.setAttribute('aria-label','Third-party advertisement');section.innerHTML='<span class="swiper-adsterra-label">ADVERTISEMENT · THIRD-PARTY CONTENT</span><span class="swiper-adsterra-warning"></span><div class="swiper-adsterra-slot"></div>';section.querySelector('.swiper-adsterra-warning').textContent=warning;return section};
+const main=document.querySelector('main'),header=document.querySelector('header'),footer=document.querySelector('footer');
+const top=make(),bottom=make();
+if(header&&header.parentNode)header.insertAdjacentElement('afterend',top);else if(main)main.insertAdjacentElement('beforebegin',top);else document.body.insertBefore(top,document.body.firstChild);
+if(footer&&footer.parentNode)footer.insertAdjacentElement('beforebegin',bottom);else document.body.appendChild(bottom);
+const load=slot=>new Promise(resolve=>{const config=document.createElement('script');config.text='window.atOptions={key:'+JSON.stringify(key)+',format:"iframe",height:50,width:320,params:{}};';slot.appendChild(config);const script=document.createElement('script');let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);resolve(ok)};const timer=setTimeout(()=>finish(false),10000);script.async=false;script.setAttribute('data-cfasync','false');script.onload=()=>finish(true);script.onerror=()=>finish(false);script.src='https://bauval.org/22/'+key;slot.appendChild(script)});
+(async()=>{await load(top.querySelector('.swiper-adsterra-slot'));await new Promise(r=>setTimeout(r,900));await load(bottom.querySelector('.swiper-adsterra-slot'))})();
+})();
+</script>
 </body>
 </html>
