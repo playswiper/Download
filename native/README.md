@@ -26,6 +26,7 @@ Install the stable Flutter SDK and the platform toolchain:
 
 ```bash
 cd native
+flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android .
 flutter pub get
 flutter run
 ```
