@@ -1,0 +1,25 @@
+name: Remove historical GitHub Releases
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/purge-old-releases.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete every published release entry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mapfile -t release_ids < <(gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[].id')
+          echo "Found ${#release_ids[@]} releases."
+          for id in "${release_ids[@]}"; do
+            gh api --method DELETE "repos/$GH_REPO/releases/$id"
+            echo "Deleted release $id"
+          done
+          echo "All release entries deleted. Git tags are intentionally retained."
