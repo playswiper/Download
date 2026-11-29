@@ -68,6 +68,10 @@ jobs:
           accept-android-sdk-licenses: true
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: "8.9"}
+      - name: Generate official Swiper Android icons
+        run: |
+          npm install --no-audit --no-fund
+          npm run build:icon
       - name: Build Android APK
         run: |
           cd android
