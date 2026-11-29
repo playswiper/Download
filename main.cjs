@@ -22,6 +22,12 @@ function isTrustedAppUrl(url) {
   } catch { return false; }
 }
 
+async function loadLauncher() {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  loadingOffline = false;
+  await mainWindow.loadFile(path.join(__dirname, "launcher.html"));
+}
+
 async function loadOffline(reason = "connection-unavailable") {
   if (!mainWindow || mainWindow.isDestroyed() || loadingOffline) return;
   loadingOffline = true;
@@ -45,13 +51,13 @@ async function loadOnline() {
 
 function createWindow() {
   mainWindow = new BrowserWindow({
-    width: 1360,
-    height: 860,
-    minWidth: 960,
-    minHeight: 640,
+    width: 1440,
+    height: 900,
+    minWidth: 1040,
+    minHeight: 680,
     center: true,
     show: false,
-    backgroundColor: "#090c12",
+    backgroundColor: "#07090d",
     title: "Swiper",
     autoHideMenuBar: true,
     webPreferences: {
@@ -70,20 +76,14 @@ function createWindow() {
   mainWindow.on("closed", () => { mainWindow = null; });
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     try {
-      if (isTrustedAppUrl(url)) {
-        mainWindow.loadURL(url);
-      } else if (isSafeExternal(url)) {
-        shell.openExternal(url);
-      }
+      if (isTrustedAppUrl(url)) mainWindow.loadURL(url);
+      else if (isSafeExternal(url)) shell.openExternal(url);
     } catch {}
     return { action: "deny" };
   });
   mainWindow.webContents.on("will-navigate", (event, url) => {
-    const current = mainWindow.webContents.getURL();
     if (url.startsWith("file:")) return;
-    try {
-      if (isTrustedAppUrl(url)) return;
-    } catch {}
+    try { if (isTrustedAppUrl(url)) return; } catch {}
     event.preventDefault();
     if (isSafeExternal(url)) shell.openExternal(url);
   });
@@ -97,10 +97,11 @@ function createWindow() {
     {
       label: APP_NAME,
       submenu: [
+        { label: "Launcher / Home", accelerator: "CmdOrCtrl+Shift+H", click: () => loadLauncher() },
         { label: "Play online Swiper", accelerator: "CmdOrCtrl+Shift+O", click: () => loadOnline() },
         { label: "Offline Practice", accelerator: "CmdOrCtrl+Shift+P", click: () => loadOffline("manual") },
         { type: "separator" },
-        { label: "Reload current game", accelerator: "CmdOrCtrl+R", click: () => {
+        { label: "Reload current view", accelerator: "CmdOrCtrl+R", click: () => {
           if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.reload();
         }},
         { type: "separator" },
@@ -132,7 +133,7 @@ function createWindow() {
               type: "info",
               title: "About Swiper Desktop",
               message: "Swiper Desktop",
-              detail: `Version ${app.getVersion()}\nOnline arcade game with built-in offline Practice.\n\nOfficial site: https://playswiper.com`,
+              detail: \`Version \${app.getVersion()}\\nOnline arcade game with built-in offline Practice.\\n\\nOfficial site: https://playswiper.com\`,
               buttons: ["OK"]
             });
           }
@@ -141,9 +142,10 @@ function createWindow() {
     }
   ]);
   Menu.setApplicationMenu(menu);
-  loadOnline();
+  loadLauncher();
 }
 
+ipcMain.on("swiper:open-launcher", () => loadLauncher());
 ipcMain.on("swiper:open-online", () => loadOnline());
 ipcMain.on("swiper:open-offline", () => loadOffline("manual"));
 
