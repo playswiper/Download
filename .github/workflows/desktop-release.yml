@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: swiper-platform-builds
+  cancel-in-progress: true
 jobs:
   windows:
     runs-on: windows-latest
