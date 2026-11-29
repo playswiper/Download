@@ -22,12 +22,6 @@ function isTrustedAppUrl(url) {
   } catch { return false; }
 }
 
-async function loadLauncher() {
-  if (!mainWindow || mainWindow.isDestroyed()) return;
-  loadingOffline = false;
-  await mainWindow.loadFile(path.join(__dirname, "launcher.html"));
-}
-
 async function loadOffline(reason = "connection-unavailable") {
   if (!mainWindow || mainWindow.isDestroyed() || loadingOffline) return;
   loadingOffline = true;
@@ -97,7 +91,6 @@ function createWindow() {
     {
       label: APP_NAME,
       submenu: [
-        { label: "Launcher / Home", accelerator: "CmdOrCtrl+Shift+H", click: () => loadLauncher() },
         { label: "Play online Swiper", accelerator: "CmdOrCtrl+Shift+O", click: () => loadOnline() },
         { label: "Offline Practice", accelerator: "CmdOrCtrl+Shift+P", click: () => loadOffline("manual") },
         { type: "separator" },
@@ -142,10 +135,9 @@ function createWindow() {
     }
   ]);
   Menu.setApplicationMenu(menu);
-  loadLauncher();
+  loadOnline();
 }
 
-ipcMain.on("swiper:open-launcher", () => loadLauncher());
 ipcMain.on("swiper:open-online", () => loadOnline());
 ipcMain.on("swiper:open-offline", () => loadOffline("manual"));
 
