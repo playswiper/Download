@@ -5,11 +5,11 @@ Swiper is being rebuilt as a native Flutter application. The interface, animatio
 ## Downloads
 
 - [Windows 10/11 (x64)](downloads/Swiper-Windows.zip)
-- [macOS (Apple Silicon and Intel, runner architecture)](downloads/Swiper-macOS.dmg)
+- [macOS (native desktop DMG from the macOS runner)](downloads/Swiper-macOS.dmg)
 - [Linux x64](downloads/Swiper-Linux-x64.tar.gz)
 - [Android APK](downloads/Swiper-Android.apk)
 
-GitHub Actions builds all four targets and commits installers to `downloads/` using Git LFS. The workflow does not create GitHub Releases.
+GitHub Actions builds all four targets and commits native installers to `downloads/` using Git LFS. The Linux TAR.GZ contains the extracted native Flutter application bundle; unpack it and run `swiper`. The workflow does not create GitHub Releases.
 
 ## Native app features
 
