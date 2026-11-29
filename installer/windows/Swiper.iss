@@ -38,7 +38,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 [Tasks]
 Name: "desktopicon"; Description: "Create a Swiper desktop icon"; GroupDescription: "Shortcuts:"; Flags: unchecked
 [Files]
-Source: "..\native\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\..\native\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "Fredoka.ttf"; DestDir: "{app}"; Flags: ignoreversion
 Source: "Fredoka.ttf"; Flags: dontcopy
 [Icons]
