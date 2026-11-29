@@ -17,7 +17,7 @@ Future<void> main() async {
   if (!kIsWeb && (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
     await windowManager.ensureInitialized();
     const opts = WindowOptions(size: Size(1180, 780), minimumSize: Size(820, 600),
-      center: true, backgroundColor: bg, title: 'Swiper', titleBarStyle: TitleBarStyle.hidden);
+      center: true, backgroundColor: bg, title: 'Swiper');
     await windowManager.waitUntilReadyToShow(opts, () async {
       await windowManager.show(); await windowManager.focus();
     });
@@ -174,14 +174,11 @@ class PracticeScreen extends StatefulWidget {
   const PracticeScreen({super.key});
   @override State<PracticeScreen> createState() => _PracticeScreenState();
 }
-class Spike { double x; final int lane; Spike(this.x, this.lane); }
 class _PracticeScreenState extends State<PracticeScreen> with SingleTickerProviderStateMixin {
   late final Ticker ticker = createTicker(tick);
   Duration last = Duration.zero;
-  final List<Spike> spikes = [];
-  final math.Random random = math.Random();
-  int lane = 0, score = 0, best = 0;
-  double elapsed = 0, spawn = 0;
+  int lane = 0, switches = 0, best = 0;
+  double elapsed = 0;
   bool paused = false, over = false, started = false;
   @override void initState() { super.initState(); ticker.start(); }
   @override void dispose() { ticker.dispose(); super.dispose(); }
@@ -189,22 +186,18 @@ class _PracticeScreenState extends State<PracticeScreen> with SingleTickerProvid
     if (!started || paused || over) { last = now; return; }
     final dt = (last == Duration.zero ? 0.0 : (now - last).inMicroseconds / 1000000).clamp(0.0, .05).toDouble();
     last = now; if (dt <= 0) return;
-    elapsed += dt; spawn += dt;
-    final interval = .9 - math.min(.35, elapsed * .002);
-    if (spawn >= interval) { spawn = 0; spikes.add(Spike(1.08, random.nextInt(2))); }
-    for (final spike in spikes) { spike.x -= dt * (.42 + math.min(.55, elapsed * .004)); }
-    spikes.removeWhere((s) => s.x < -.15);
-    score = (elapsed * 10).floor();
-    for (final spike in spikes) {
-      if (spike.lane == lane && spike.x < .23 && spike.x > .10) { over = true; best = math.max(best, score); break; }
-    }
+    elapsed += dt;
+    if (elapsed >= 60) { elapsed = 60; over = true; best = best > switches ? best : switches; }
     if (mounted) setState(() {});
   }
   void start({bool reset = false}) => setState(() {
-    if (reset) { spikes.clear(); elapsed = 0; spawn = 0; score = 0; lane = 0; }
+    if (reset) { elapsed = 0; switches = 0; lane = 0; }
     over = false; paused = false; started = true; last = Duration.zero;
   });
-  void move(int value) { if (!over && !paused) setState(() => lane = value); }
+  void move(int value) {
+    if (!started || over || paused || value == lane) return;
+    setState(() { lane = value; switches++; });
+  }
   void swipe(DragEndDetails d) { final v = d.primaryVelocity ?? 0; if (v.abs() >= 40) move(v < 0 ? 0 : 1); }
   @override Widget build(BuildContext context) => Scaffold(body: Stack(children: [
     const Positioned.fill(child: CustomPaint(painter: AmbientPainter(.4))),
@@ -212,24 +205,25 @@ class _PracticeScreenState extends State<PracticeScreen> with SingleTickerProvid
       Row(children: [
         IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.arrow_back_rounded)),
         const SizedBox(width: 8), const Text('PRACTICE', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 2)),
-        const Spacer(), ScoreChip(label: 'SCORE', value: score.toString()), const SizedBox(width: 8), ScoreChip(label: 'BEST', value: best.toString()),
+        const Spacer(), ScoreChip(label: 'SWITCHES', value: switches.toString()), const SizedBox(width: 8), ScoreChip(label: 'BEST', value: best.toString()),
       ]),
       const SizedBox(height: 16),
       Expanded(child: GestureDetector(behavior: HitTestBehavior.opaque, onVerticalDragEnd: swipe, onTap: () => move(1 - lane),
         child: Container(width: double.infinity, decoration: BoxDecoration(color: const Color(0xE90D141E), borderRadius: BorderRadius.circular(26), border: Border.all(color: border)),
           child: Stack(children: [
-            Positioned.fill(child: CustomPaint(painter: ArenaPainter(spikes: spikes, lane: lane))),
+            Positioned.fill(child: CustomPaint(painter: ArenaPainter(lane: lane, elapsed: elapsed))),
             if (!started || paused || over) Center(child: Container(padding: const EdgeInsets.all(26), margin: const EdgeInsets.all(22),
               decoration: BoxDecoration(color: const Color(0xF0141D2A), border: Border.all(color: const Color(0xFF3A4A60)), borderRadius: BorderRadius.circular(22)),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Icon(over ? Icons.bolt_rounded : paused ? Icons.pause_rounded : Icons.swipe_rounded, color: gold, size: 34),
-                const SizedBox(height: 12), Text(over ? 'RUN OVER' : paused ? 'PAUSED' : 'READY?', style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w900, letterSpacing: 1.3)),
-                const SizedBox(height: 8), Text(over ? 'Score  ' + score.toString() : 'Swipe up or down to switch lanes.', style: const TextStyle(color: muted)),
-                const SizedBox(height: 18), FilledButton(onPressed: () => start(reset: over || !started), child: Text(over ? 'TRY AGAIN' : paused ? 'RESUME' : 'START PRACTICE')),
+                Icon(over ? Icons.check_circle_rounded : paused ? Icons.pause_rounded : Icons.swipe_rounded, color: gold, size: 34),
+                const SizedBox(height: 12), Text(over ? 'PRACTICE COMPLETE' : paused ? 'PAUSED' : 'READY?', style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
+                const SizedBox(height: 8), Text(over ? 'Lane switches: ' + switches.toString() : 'Swipe up or down to switch lanes.', style: const TextStyle(color: muted)),
+                const SizedBox(height: 7), const Text('Safe practice · No spikes', style: TextStyle(color: gold, fontSize: 12)),
+                const SizedBox(height: 18), FilledButton(onPressed: () => start(reset: over || !started), child: Text(over ? 'PRACTICE AGAIN' : paused ? 'RESUME' : 'START PRACTICE')),
               ]))),
             Positioned(left: 14, right: 14, bottom: 14, child: Row(children: [
               const Text('UPPER LANE', style: TextStyle(color: muted, fontSize: 10, letterSpacing: 1.4)),
-              const Spacer(), Text(elapsed.toStringAsFixed(1) + 's', style: const TextStyle(color: blue, fontFeatures: [FontFeature.tabularFigures()])),
+              const Spacer(), Text((60 - elapsed).clamp(0, 60).toStringAsFixed(1) + 's left', style: const TextStyle(color: blue, fontFeatures: [FontFeature.tabularFigures()])),
               const Spacer(), const Text('LOWER LANE', style: TextStyle(color: muted, fontSize: 10, letterSpacing: 1.4)),
             ])),
           ])))),
@@ -282,8 +276,8 @@ class PreviewPainter extends CustomPainter {
   @override bool shouldRepaint(covariant PreviewPainter old) => false;
 }
 class ArenaPainter extends CustomPainter {
-  final List<Spike> spikes; final int lane;
-  ArenaPainter({required this.spikes, required this.lane});
+  final int lane; final double elapsed;
+  ArenaPainter({required this.lane, required this.elapsed});
   @override void paint(Canvas c, Size s) {
     final mid = s.height * .5;
     final grid = Paint()..color = const Color(0x102F435A)..strokeWidth = 1;
@@ -297,12 +291,9 @@ class ArenaPainter extends CustomPainter {
     final runner = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(s.width * .19, ys[lane]), width: 30, height: 30), const Radius.circular(8));
     c.drawRRect(runner, Paint()..color = blue);
     c.drawRRect(runner.inflate(7), Paint()..color = blue.withOpacity(.12), style: PaintingStyle.stroke..strokeWidth = 2);
-    for (final spike in spikes) {
-      final x = spike.x * s.width, y = ys[spike.lane];
-      final path = Path()..moveTo(x, y + 18)..lineTo(x + 18, y - 17)..lineTo(x + 36, y + 18)..close();
-      c.drawPath(path, Paint()..color = const Color(0xFFE47C8D));
-      c.drawPath(path, Paint()..color = const Color(0xFFFFB4C0).withOpacity(.22), style: PaintingStyle.stroke..strokeWidth = 1.2);
-    }
+    final pulse = .5 + .5 * math.sin(elapsed * 3.2);
+    c.drawCircle(Offset(s.width * .19, ys[lane]), 25 + pulse * 5,
+      Paint()..color = blue.withOpacity(.06 + pulse * .04));
   }
   @override bool shouldRepaint(covariant ArenaPainter old) => true;
 }
