@@ -43,7 +43,7 @@ This early desktop build is not code-signed. Windows SmartScreen may show an unk
 
 ## Desktop controls
 
-Swiper Desktop includes native app menus, keyboard shortcuts, clickable lane controls in offline Practice, and game-controller support. The built-in offline Practice interface now has a language selector with **14 languages**: English, Spanish, French, German, Italian, Portuguese, Russian, Arabic, Japanese, Korean, Simplified Chinese, Hindi, Indonesian, and Vietnamese. Your language choice is saved locally on that computer.
+Swiper Desktop includes native app menus, keyboard shortcuts, clickable lane controls in offline Practice, and game-controller support. The built-in offline Practice interface now has a language selector with **41 languages**: English, Spanish, French, German, Italian, Portuguese, Russian, Arabic, Japanese, Korean, Simplified Chinese, Hindi, Indonesian, Vietnamese, Dutch, Polish, Turkish, Swedish, Norwegian, Danish, Finnish, Greek, Hebrew, Thai, Bengali, Urdu, Persian, Malay, Filipino, Ukrainian, Czech, Slovak, Romanian, Hungarian, Bulgarian, Croatian, Serbian, Swahili, Afrikaans, Catalan, and Traditional Chinese. The language list is bundled in the app, works offline, and remembers the selected language on that computer. Your language choice is saved locally on that computer.
 
 | Key / input | Action |
 |---|---|
