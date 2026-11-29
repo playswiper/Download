@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, shell, net, ipcMain } = require("electron");
+const { app, BrowserWindow, Menu, shell, net, ipcMain, dialog } = require("electron");
 const path = require("node:path");
 
 const ONLINE_URL = "https://playswiper.com/?desktop=1";
