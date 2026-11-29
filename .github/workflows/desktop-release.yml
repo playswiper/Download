@@ -94,9 +94,23 @@ jobs:
       - name: Normalize download names
         run: |
           mkdir -p downloads
-          find downloads -type f -name '*.dmg' -exec sh -c 'for f do case "$f" in *arm64*) mv "$f" downloads/Swiper-macOS-arm64.dmg ;; *x64*) mv "$f" downloads/Swiper-macOS-x64.dmg ;; esac; done' sh {} +
-          find downloads -type f -name '*.AppImage' -exec mv {} downloads/Swiper-Linux-x64.AppImage \;
-          find downloads -type f -name '*.deb' -exec mv {} downloads/Swiper-Linux-x64.deb \;
+          shopt -s nullglob
+          for f in downloads/*.dmg; do
+            case "$f" in
+              *arm64*) target="downloads/Swiper-macOS-arm64.dmg" ;;
+              *x64*) target="downloads/Swiper-macOS-x64.dmg" ;;
+              *) continue ;;
+            esac
+            if [ "$f" != "$target" ]; then mv "$f" "$target"; fi
+          done
+          for f in downloads/*.AppImage; do
+            target="downloads/Swiper-Linux-x64.AppImage"
+            if [ "$f" != "$target" ]; then mv "$f" "$target"; fi
+          done
+          for f in downloads/*.deb; do
+            target="downloads/Swiper-Linux-x64.deb"
+            if [ "$f" != "$target" ]; then mv "$f" "$target"; fi
+          done
           test -f downloads/Swiper-Windows.zip
           test -f downloads/Swiper-Android.apk
       - name: Store installers using Git LFS
