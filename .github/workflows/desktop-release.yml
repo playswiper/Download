@@ -23,6 +23,7 @@ jobs:
         run: |
           cd native
           flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android .
+          python -c "from pathlib import Path; p=Path('android/app/build.gradle.kts'); s=p.read_text(); s=s.replace('minSdk = flutter.minSdkVersion', 'minSdk = 24'); p.write_text(s)"
           Invoke-WebRequest -Uri "https://raw.githubusercontent.com/playswiper/Swiper/main/index.html" -OutFile "assets/game.html"
           python -m pip install pillow
           @'
@@ -41,7 +42,7 @@ jobs:
           canvas.alpha_composite(image, ((1024-image.width)//2, (1024-image.height)//2))
           canvas.save("assets/swiper-icon.png")
           '@ | python -
-          python -c "from pathlib import Path; p=Path('android/app/src/main/AndroidManifest.xml'); s=p.read_text(); s=s.replace('<manifest xmlns:android=', '<manifest xmlns:android=', 1); marker='<application'; s=s.replace(marker, '<uses-permission android:name=\"android.permission.INTERNET\" />\\n    '+marker, 1); p.write_text(s)"
+          python -c "from pathlib import Path; p=Path('android/app/src/main/AndroidManifest.xml'); s=p.read_text(); s=s.replace('<manifest xmlns:android=', '<manifest xmlns:android=', 1); marker='<application'; s=s.replace(marker, '<uses-permission android:name=\"android.permission.INTERNET\" />' + chr(10) + '    '+marker, 1); p.write_text(s)"
           flutter pub get
           dart run flutter_launcher_icons
       - run: cd native && flutter build windows --release
@@ -69,6 +70,7 @@ jobs:
         run: |
           cd native
           flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android .
+          python -c "from pathlib import Path; p=Path('android/app/build.gradle.kts'); s=p.read_text(); s=s.replace('minSdk = flutter.minSdkVersion', 'minSdk = 24'); p.write_text(s)"
           curl -fsSL https://raw.githubusercontent.com/playswiper/Swiper/main/index.html -o assets/game.html
           python3 -m pip install pillow
           python3 - <<'PY'
@@ -91,7 +93,7 @@ jobs:
               p=Path(name)
               s=p.read_text()
               if "com.apple.security.network.client" not in s:
-                  s=s.replace("</dict>", "  <key>com.apple.security.network.client</key>\\n  <true/>\\n</dict>")
+                  s=s.replace("</dict>", "  <key>com.apple.security.network.client</key>' + chr(10) + '  <true/>' + chr(10) + '</dict>")
                   p.write_text(s)
           PY
           flutter pub get
@@ -117,6 +119,7 @@ jobs:
         run: |
           cd native
           flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android .
+          python -c "from pathlib import Path; p=Path('android/app/build.gradle.kts'); s=p.read_text(); s=s.replace('minSdk = flutter.minSdkVersion', 'minSdk = 24'); p.write_text(s)"
           curl -fsSL https://raw.githubusercontent.com/playswiper/Swiper/main/index.html -o assets/game.html
           python3 -m pip install pillow
           python3 - <<'PY'
@@ -153,6 +156,7 @@ jobs:
         run: |
           cd native
           flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android .
+          python -c "from pathlib import Path; p=Path('android/app/build.gradle.kts'); s=p.read_text(); s=s.replace('minSdk = flutter.minSdkVersion', 'minSdk = 24'); p.write_text(s)"
           curl -fsSL https://raw.githubusercontent.com/playswiper/Swiper/main/index.html -o assets/game.html
           python3 -m pip install pillow
           python3 - <<'PY'
@@ -174,7 +178,7 @@ jobs:
           p=Path("android/app/src/main/AndroidManifest.xml")
           s=p.read_text()
           if "android.permission.INTERNET" not in s:
-              s=s.replace("<application", '<uses-permission android:name="android.permission.INTERNET" />\\n    <application', 1)
+              s=s.replace("<application", '<uses-permission android:name="android.permission.INTERNET" />' + chr(10) + '    <application', 1)
               p.write_text(s)
           PY
           flutter pub get
