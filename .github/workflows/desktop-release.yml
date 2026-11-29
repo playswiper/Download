@@ -96,7 +96,9 @@ jobs:
           flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android .
           python -c "from pathlib import Path; p=Path('android/app/build.gradle.kts'); s=p.read_text(); s=s.replace('minSdk = flutter.minSdkVersion', 'minSdk = 24'); p.write_text(s)"
           curl -fsSL https://raw.githubusercontent.com/playswiper/Swiper/main/index.html -o assets/game.html
-          python3 -m pip install pillow
+          python3 -m venv .venv
+          source .venv/bin/activate
+          python -m pip install pillow
           python3 - <<'PY'
           import re, base64
           from pathlib import Path
@@ -154,7 +156,9 @@ jobs:
           flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android .
           python -c "from pathlib import Path; p=Path('android/app/build.gradle.kts'); s=p.read_text(); s=s.replace('minSdk = flutter.minSdkVersion', 'minSdk = 24'); p.write_text(s)"
           curl -fsSL https://raw.githubusercontent.com/playswiper/Swiper/main/index.html -o assets/game.html
-          python3 -m pip install pillow
+          python3 -m venv .venv
+          source .venv/bin/activate
+          python -m pip install pillow
           python3 - <<'PY'
           import re, base64
           from pathlib import Path
@@ -205,7 +209,9 @@ jobs:
           flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android .
           python -c "from pathlib import Path; p=Path('android/app/build.gradle.kts'); s=p.read_text(); s=s.replace('minSdk = flutter.minSdkVersion', 'minSdk = 24'); p.write_text(s)"
           curl -fsSL https://raw.githubusercontent.com/playswiper/Swiper/main/index.html -o assets/game.html
-          python3 -m pip install pillow
+          python3 -m venv .venv
+          source .venv/bin/activate
+          python -m pip install pillow
           python3 - <<'PY'
           import re, base64
           from pathlib import Path
