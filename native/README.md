@@ -9,7 +9,7 @@ Swiper is being rebuilt as a native Flutter application. The interface, animatio
 - [Linux x64](downloads/Swiper-Linux-x64.tar.gz)
 - [Android APK](downloads/Swiper-Android.apk)
 
-GitHub Actions builds all four targets and commits installers to `downloads/` using Git LFS. The workflow does not create GitHub Releases.
+Release binaries are stored in the repository's `downloads/` folder using Git LFS. Build locally on each target OS, sign with the publisher's verified identity, verify the signature, and only then replace the published file. No GitHub Releases are used.
 
 ## Native app features
 
@@ -17,7 +17,8 @@ GitHub Actions builds all four targets and commits installers to `downloads/` us
 - Native Practice game rendered with Flutter CustomPainter and frame-driven gameplay.
 - Swipe/tap lane controls, randomized obstacles, pause, restart, score and timer.
 - Online play opens the official live Swiper website in the system browser.
-- Native bottom dock with Full screen and Exit controls.
+- Native black-glass bottom dock with Full screen, Exit, and More actions.
+- Mystarsnight publisher branding; platform signatures must be created with the verified certificates described in `../SIGNING.md`.
 - No Electron runtime and no HTML-based desktop shell.
 
 ## Build locally
