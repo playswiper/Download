@@ -1,4 +1,4 @@
-name: Build Swiper for every platform
+name: Build native Swiper apps
 on:
   push:
     branches: [main]
@@ -7,83 +7,61 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: swiper-platform-builds
+  group: swiper-native-build
   cancel-in-progress: true
 jobs:
   windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: {node-version: 22}
-      - run: npm install --no-audit --no-fund
-      - run: npm run build:win
-      - name: Zip Windows app
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - run: cd native && flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android . && flutter pub get
+      - run: cd native && flutter build windows --release
+      - name: Package Windows
         shell: pwsh
-        run: |
-          if (!(Test-Path "dist/win-unpacked/Swiper.exe")) { throw "Swiper.exe was not produced." }
-          Compress-Archive -Path "dist/win-unpacked/*" -DestinationPath "dist/Swiper-Windows.zip" -CompressionLevel Optimal
+        run: Compress-Archive -Path native/build/windows/x64/runner/Release/* -DestinationPath native/Swiper-Windows.zip
       - uses: actions/upload-artifact@v4
-        with: {name: windows-downloads, path: dist/Swiper-Windows.zip, if-no-files-found: error}
+        with: {name: windows-native, path: native/Swiper-Windows.zip, if-no-files-found: error}
   macos:
     runs-on: macos-latest
-    strategy:
-      fail-fast: false
-      matrix: {arch: [x64, arm64]}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: {node-version: 22}
-      - run: npm install --no-audit --no-fund
-      - run: npm run build:icon
-      - run: npx electron-builder --mac dmg --${{ matrix.arch }} --publish never
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - run: cd native && flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android . && flutter pub get
+      - run: cd native && flutter build macos --release
+      - name: Package macOS DMG
+        run: hdiutil create -volname Swiper -srcfolder native/build/macos/Build/Products/Release/swiper.app -ov -format UDZO native/Swiper-macOS.dmg
       - uses: actions/upload-artifact@v4
-        with:
-          name: macos-${{ matrix.arch }}
-          path: dist/*.dmg
-          if-no-files-found: error
+        with: {name: macos-native, path: native/Swiper-macOS.dmg, if-no-files-found: error}
   linux:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - name: Install AppImage build dependency
-        run: sudo apt-get update && sudo apt-get install -y libfuse2
-      - uses: actions/setup-node@v4
-        with: {node-version: 22}
-      - run: npm install --no-audit --no-fund
-      - run: npm run build:linux
+      - name: Install Linux dependencies
+        run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - run: cd native && flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android . && flutter pub get
+      - run: cd native && flutter build linux --release
+      - name: Package Linux
+        run: tar -czf native/Swiper-Linux-x64.tar.gz -C native/build/linux/x64/release/bundle .
       - uses: actions/upload-artifact@v4
-        with:
-          name: linux-downloads
-          path: |
-            dist/*.AppImage
-            dist/*.deb
-          if-no-files-found: error
+        with: {name: linux-native, path: native/Swiper-Linux-x64.tar.gz, if-no-files-found: error}
   android:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: {distribution: temurin, java-version: "17"}
-      - uses: android-actions/setup-android@v3
-        with:
-          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
-          accept-android-sdk-licenses: true
-      - uses: gradle/actions/setup-gradle@v4
-        with: {gradle-version: "8.9"}
-      - name: Generate official Swiper Android icons
-        run: |
-          npm install --no-audit --no-fund
-          npm run build:icon
-      - name: Build Android APK
-        run: |
-          cd android
-          gradle --no-daemon assembleDebug
-          mkdir -p ../dist
-          cp app/build/outputs/apk/debug/app-debug.apk ../dist/Swiper-Android.apk
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - run: cd native && flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android . && flutter pub get
+      - run: cd native && flutter build apk --release
+      - name: Copy Android APK
+        run: cp native/build/app/outputs/flutter-apk/app-release.apk native/Swiper-Android.apk
       - uses: actions/upload-artifact@v4
-        with: {name: android-downloads, path: dist/Swiper-Android.apk, if-no-files-found: error}
-  publish-downloads:
+        with: {name: android-native, path: native/Swiper-Android.apk, if-no-files-found: error}
+  publish:
     needs: [windows, macos, linux, android]
     runs-on: ubuntu-latest
     steps:
@@ -91,36 +69,17 @@ jobs:
         with: {ref: main, fetch-depth: 0, lfs: true}
       - uses: actions/download-artifact@v4
         with: {path: downloads, merge-multiple: true}
-      - name: Normalize download names
+      - name: Verify native installers
         run: |
-          mkdir -p downloads
-          shopt -s nullglob
-          for f in downloads/*.dmg; do
-            case "$f" in
-              *arm64*) target="downloads/Swiper-macOS-arm64.dmg" ;;
-              *x64*) target="downloads/Swiper-macOS-x64.dmg" ;;
-              *) continue ;;
-            esac
-            if [ "$f" != "$target" ]; then mv "$f" "$target"; fi
-          done
-          for f in downloads/*.AppImage; do
-            target="downloads/Swiper-Linux-x64.AppImage"
-            if [ "$f" != "$target" ]; then mv "$f" "$target"; fi
-          done
-          for f in downloads/*.deb; do
-            target="downloads/Swiper-Linux-x64.deb"
-            if [ "$f" != "$target" ]; then mv "$f" "$target"; fi
-          done
-          test -f downloads/Swiper-Windows.zip
-          test -f downloads/Swiper-Android.apk
-      - name: Store installers using Git LFS
-        run: |
+          set -euo pipefail
+          test -s downloads/Swiper-Windows.zip
+          test -s downloads/Swiper-macOS.dmg
+          test -s downloads/Swiper-Linux-x64.tar.gz
+          test -s downloads/Swiper-Android.apk
           git lfs install
           git lfs track "downloads/*"
-      - name: Commit direct downloads to main (no Releases)
-        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .gitattributes downloads/
-          git commit -m "Publish latest Swiper downloads [skip ci]" || exit 0
+          git commit -m "Publish native Swiper downloads [skip ci]" || exit 0
           git push origin main
