@@ -57,6 +57,22 @@
     return new Response(JSON.stringify(rows), { status: 200, headers: { 'content-type': 'application/json', 'x-swiper-offline-cache': '1' } });
   }
 
+  async function getOfflineEntry(requestUrl, url) {
+    let saved = await getCached(requestUrl);
+    if (!saved && tableFor(url) === 'swipe_scores' && url.searchParams.has('mode')) {
+      const allModes = new URL(url.href);
+      allModes.searchParams.delete('mode');
+      saved = await getCached(allModes.href);
+    }
+    if (!saved) {
+      const table = tableFor(url);
+      const snapshot = window.__SWIPER_OFFLINE_SNAPSHOT__?.tables?.[table];
+      const rows = Array.isArray(snapshot) ? snapshot : snapshot?.rows;
+      if (Array.isArray(rows)) saved = { body: JSON.stringify(rows) };
+    }
+    return saved;
+  }
+
   const nativeFetch = window.fetch.bind(window);
   window.fetch = async (input, init) => {
     let req;
@@ -66,12 +82,7 @@
     if (req.method !== 'GET' || !tableFor(url)) return nativeFetch(req);
 
     if (!connected || navigator.onLine === false) {
-      let saved = await getCached(req.url);
-      if (!saved && tableFor(url) === 'swipe_scores' && url.searchParams.has('mode')) {
-        const allModes = new URL(url.href);
-        allModes.searchParams.delete('mode');
-        saved = await getCached(allModes.href);
-      }
+      const saved = await getOfflineEntry(req.url, url);
       if (saved) { try { return cachedResponse(saved, url); } catch (_) {} }
     }
     try {
@@ -82,12 +93,7 @@
       }
       return response;
     } catch (error) {
-      let saved = await getCached(req.url);
-      if (!saved && tableFor(url) === 'swipe_scores' && url.searchParams.has('mode')) {
-        const allModes = new URL(url.href);
-        allModes.searchParams.delete('mode');
-        saved = await getCached(allModes.href);
-      }
+      const saved = await getOfflineEntry(req.url, url);
       if (saved) { try { return cachedResponse(saved, url); } catch (_) {} }
       throw error;
     }
