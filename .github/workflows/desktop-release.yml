@@ -119,12 +119,14 @@ jobs:
                   s=s.replace("</dict>", "  <key>com.apple.security.network.client</key>\n  <true/>\n</dict>")
                   p.write_text(s)
           PY
+          curl -fsSL https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/Fredoka%5Bwdth%2Cwght%5D.ttf -o ../installer/macos/Resources/Fredoka.ttf
           flutter pub get
           dart run flutter_launcher_icons
       - run: cd native && flutter build macos --release
       - name: Build macOS installer package and uninstall utility
         run: |
           mkdir -p native/macos-dmg
+          cp native/assets/swiper-icon.png installer/macos/Resources/swiper-icon.png
           mv native/build/macos/Build/Products/Release/swiper.app native/build/macos/Build/Products/Release/Swiper.app
           pkgbuild --component native/build/macos/Build/Products/Release/Swiper.app --install-location /Applications --identifier com.playswiper.swiper --version 2.1.0 native/Swiper-component.pkg
           productbuild --distribution installer/macos/Distribution.xml --resources installer/macos/Resources --package-path native native/Swiper-Installer.pkg
