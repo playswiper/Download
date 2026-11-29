@@ -98,9 +98,11 @@ npm run build:mac
 npm run build:linux
 ```
 
-Android requirements: Android SDK platform 35, Android build tools 35, Java 17, and Gradle 8.9.
+Android requirements: Node.js 22+, Android SDK platform 35, Android build tools 35, Java 17, and Gradle 8.9. Generate the official launcher icons before building.
 
 ```bash
+npm install
+npm run build:icon
 cd android
 gradle assembleDebug
 ```
