@@ -43,11 +43,22 @@ This early desktop build is not code-signed. Windows SmartScreen may show an unk
 
 ## Desktop controls
 
-| Key | Action |
+Swiper Desktop includes native app menus, keyboard shortcuts, clickable lane controls in offline Practice, and game-controller support.
+
+| Key / input | Action |
 |---|---|
 | **↑** or **W** | Move to the upper lane |
 | **↓** or **S** | Move to the lower lane |
-| **Space** | Pause or resume Practice |
+| **Space** or **Esc** | Pause or resume offline Practice |
+| **R** | Restart the current offline run |
+| **Ctrl + Shift + O** | Open the live online game |
+| **Ctrl + Shift + P** | Open local offline Practice |
+| **F11** | Toggle fullscreen |
+| **Ctrl + + / - / 0** | Zoom in / out / reset zoom |
+
+**Game controllers:** D-pad or left stick moves between lanes. The A button starts a run, and the Start button pauses or resumes. Controller support is available in the built-in offline Practice mode; online controller support depends on the live game's own controls.
+
+The **Swiper** menu also lets you switch between online play and offline Practice without closing the desktop app. The **Controls** menu lists the main inputs, and **Help** links to the official website and desktop issue tracker.
 
 Your offline Practice best is stored locally in the app's computer profile. Clearing app data or using a different Windows profile may reset that local record.
 
@@ -65,7 +76,7 @@ Your offline Practice best is stored locally in the app's computer profile. Clea
 
 ## Release status
 
-The Windows desktop build is an early release. It is intended for Windows 10/11 x64. The downloadable ZIP contains the executable and the runtime files it needs; keep the extracted files together.
+The Windows desktop build is an early release (version 1.0.1). It is intended for Windows 10/11 x64. The downloadable ZIP contains the executable and the runtime files it needs; keep the extracted files together.
 
 ## Apple App Store release preparation
 
