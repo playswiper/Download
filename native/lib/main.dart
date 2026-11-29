@@ -200,6 +200,7 @@ This is a safe offline reference, not a database backup.
     await controller.loadHtmlString(html, baseUrl: _gameOrigin);
     if (_disposed) return;
     setState(() => _web = controller);
+    unawaited(_syncOfflineSnapshot(cached ?? bundled));
     unawaited(_updateFromInternet(controller, cached ?? bundled));
   }
 
@@ -232,6 +233,7 @@ This is a safe offline reference, not a database backup.
       final cache = File(dir.path + Platform.pathSeparator + 'swiper-game.html');
       await temp.writeAsString(latest, flush: true);
       await temp.rename(cache.path);
+      unawaited(_syncOfflineSnapshot(latest));
       if (!_disposed) {
         await controller.loadHtmlString(await _injectOfflineBridge(latest), baseUrl: _gameOrigin);
       }
