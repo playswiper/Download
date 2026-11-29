@@ -8,7 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:webview_core/webview_core.dart';
 import 'package:window_manager/window_manager.dart';
 
-const _gameUrl = 'https://www.playswiper.com/';
+const _gameUrl = 'https://raw.githubusercontent.com/playswiper/Swiper/main/index.html';
 const _gameOrigin = 'https://www.playswiper.com/';
 
 Future<void> main() async {
@@ -121,7 +121,7 @@ class _GameSurfaceState extends State<GameSurface> {
       );
       final levels = await _fetchPublicRows(
         client, baseUrl, key, 'swiper_levels',
-        'select=id,user_id,creator_name,title,difficulty,pattern,created_at&order=created_at.desc&limit=100',
+        'select=id,user_id,creator_name,title,difficulty,pattern,preview_image,video_background,created_at&order=created_at.desc&limit=100',
       );
       if (scores != null) {
         tables['swipe_scores'] = {
@@ -134,7 +134,7 @@ class _GameSurfaceState extends State<GameSurface> {
       if (levels != null) {
         tables['swiper_levels'] = {
           'columns': levels.isEmpty
-              ? ['id', 'user_id', 'creator_name', 'title', 'difficulty', 'pattern', 'created_at']
+              ? ['id', 'user_id', 'creator_name', 'title', 'difficulty', 'pattern', 'preview_image', 'video_background', 'created_at']
               : levels.first.keys.toList(),
           'rows': levels,
         };
