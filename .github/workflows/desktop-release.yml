@@ -40,9 +40,11 @@ jobs:
           path: dist/*.dmg
           if-no-files-found: error
   linux:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+      - name: Install AppImage build dependency
+        run: sudo apt-get update && sudo apt-get install -y libfuse2
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm install --no-audit --no-fund
