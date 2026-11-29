@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="1">
+<title>Swiper Installer</title>
+<welcome file="welcome.html" mime-type="text/html"/>
+<conclusion file="conclusion.html" mime-type="text/html"/>
+<options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+<pkg-ref id="com.playswiper.swiper"/>
+<choices-outline><line choice="default"/></choices-outline>
+<choice id="default" visible="false"><pkg-ref id="com.playswiper.swiper"/></choice>
+<pkg-ref id="com.playswiper.swiper" version="2.1.0" onConclusion="none">Swiper-component.pkg</pkg-ref>
+</installer-gui-script>
