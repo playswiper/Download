@@ -27,8 +27,8 @@ BGGradient 050505 111111 050505
 !define MUI_HEADERIMAGE_UNBITMAP "installer\windows\swiper-small.bmp"
 
 ; A single branded progress screen. No welcome, license, options, or finish wizard.
-Page instfiles
-UninstPage instfiles
+!insertmacro MUI_PAGE_INSTFILES
+!insertmacro MUI_UNPAGE_INSTFILES
 
 Section "Install Swiper"
   SetOutPath "$INSTDIR"
