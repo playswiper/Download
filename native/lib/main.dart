@@ -174,6 +174,34 @@ class _NativeDockState extends State<NativeDock> {
         const SizedBox(width: 4),
         TextButton.icon(onPressed: exit, icon: const Icon(Icons.close_rounded, size: 17), label: const Text('Exit'),
           style: TextButton.styleFrom(foregroundColor: const Color(0xFFFFC4CA), backgroundColor: const Color(0xFF281B21), padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10))),
+        const SizedBox(width: 3),
+        PopupMenuButton<String>(
+          tooltip: 'More',
+          color: const Color(0xFF111823),
+          icon: const Icon(Icons.more_horiz_rounded, color: Color(0xFFDCE8F6)),
+          onSelected: (value) async {
+            if (value == 'website') {
+              await launchUrl(Uri.parse('https://playswiper.com'), mode: LaunchMode.externalApplication);
+            } else if (value == 'about') {
+              if (!context.mounted) return;
+              showAboutDialog(context: context, applicationName: 'Swiper',
+                applicationVersion: '2.0.0', applicationLegalese: '© Mystarsnight · Mystarsnight.com');
+            } else if (value == 'controls') {
+              if (!context.mounted) return;
+              showDialog<void>(context: context, builder: (context) => AlertDialog(
+                backgroundColor: const Color(0xFF111823),
+                title: const Text('Controls'),
+                content: const Text('Practice: swipe up or down, or tap the arena to switch lanes. Use Pause and Restart while playing.'),
+                actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close'))],
+              ));
+            }
+          },
+          itemBuilder: (_) => const [
+            PopupMenuItem(value: 'website', child: ListTile(leading: Icon(Icons.public_rounded), title: Text('Swiper website'))),
+            PopupMenuItem(value: 'controls', child: ListTile(leading: Icon(Icons.gamepad_rounded), title: Text('Controls'))),
+            PopupMenuItem(value: 'about', child: ListTile(leading: Icon(Icons.info_outline_rounded), title: Text('About Swiper'))),
+          ],
+        ),
       ]))));
 }
 class PracticeScreen extends StatefulWidget {
