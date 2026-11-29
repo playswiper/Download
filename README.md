@@ -36,7 +36,7 @@ The app does not pretend that online services work offline. Local practice resul
 <details>
 <summary><strong>Windows security note</strong></summary>
 
-This early desktop build is not code-signed. Windows SmartScreen may show an unknown-publisher warning the first time you open it. Only use a build downloaded from this official repository. Do not run the executable from inside the ZIP preview; extract the complete folder first.
+This desktop build is currently unsigned, so Windows may identify its publisher as **Unknown** and show a SmartScreen warning. The Swiper logo is included as the app icon, but an icon cannot establish publisher identity. To show a verified publisher name and reduce security warnings, the release must be digitally signed with a trusted Windows code-signing certificate, and the signature must remain valid. New certificates and downloads can still receive SmartScreen warnings until reputation is established. Only use a build downloaded from this official repository. Do not run the executable from inside the ZIP preview; extract the complete folder first.
 </details>
 
 ## Desktop controls
