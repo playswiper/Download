@@ -3,12 +3,6 @@ name: Build and publish Swiper Desktop for Windows
 on:
   push:
     branches: [main]
-    paths:
-      - "main.cjs"
-      - "preload.cjs"
-      - "offline.html"
-      - "package.json"
-      - ".github/workflows/desktop-release.yml"
   workflow_dispatch:
 
 permissions:
