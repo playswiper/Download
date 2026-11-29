@@ -5,7 +5,7 @@ Swiper is being rebuilt as a native Flutter application. The interface, animatio
 ## Downloads
 
 - [Windows 10/11 (x64)](downloads/Swiper-Windows.zip)
-- [macOS (Apple Silicon and Intel, runner architecture)](downloads/Swiper-macOS.dmg)
+- [macOS (Apple Silicon)](downloads/Swiper-macOS.dmg)
 - [Linux x64](downloads/Swiper-Linux-x64.tar.gz)
 - [Android APK](downloads/Swiper-Android.apk)
 
