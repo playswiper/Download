@@ -16,6 +16,13 @@ async function main(){
  fs.writeFileSync(path.join(outputDir,"app.ico"),await pngToIco(icoPngs));
  const appPng=await sharp(svg,{density:384}).resize(512,512,{fit:"contain",background:{r:7,g:9,b:13,alpha:1}}).png().toBuffer();
  fs.writeFileSync(path.join(outputDir,"app.png"),appPng);
+ const androidIconSizes={mdpi:48,hdpi:72,xhdpi:96,xxhdpi:144,xxxhdpi:192};
+ for(const [density,size] of Object.entries(androidIconSizes)){
+  const dir=path.join(root,"android","app","src","main","res",`mipmap-${density}`);
+  fs.mkdirSync(dir,{recursive:true});
+  const png=await sharp(svg,{density:384}).resize(size,size,{fit:"contain",background:{r:7,g:9,b:13,alpha:1}}).png().toBuffer();
+  fs.writeFileSync(path.join(dir,"ic_launcher.png"),png);
+ }
  if(process.platform==="darwin"){
   const iconset=path.join(outputDir,"app.iconset");
   fs.mkdirSync(iconset,{recursive:true});
