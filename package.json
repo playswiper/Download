@@ -7,11 +7,14 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win dir --x64"
+    "build:win": "npm run build:icon && electron-builder --win dir --x64",
+    "build:icon": "node scripts/build-icon.cjs"
   },
   "devDependencies": {
     "electron": "^36.0.0",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "sharp": "^0.34.5",
+    "png-to-ico": "^2.1.8"
   },
   "build": {
     "appId": "com.playswiper.desktop",
@@ -24,7 +27,8 @@
       "preload.cjs",
       "offline.html",
       "package.json",
-      "swiper-icon.svg"
+      "swiper-icon.svg",
+      "build/app.ico"
     ],
     "win": {
       "target": [
@@ -35,7 +39,8 @@
           ]
         }
       ],
-      "artifactName": "Swiper-Setup-${version}.${ext}"
+      "artifactName": "Swiper-Setup-${version}.${ext}",
+      "icon": "build/app.ico"
     },
     "electronVersion": "36.0.0"
   }
