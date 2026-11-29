@@ -1,4 +1,5 @@
 name: Build native Swiper apps
+run-name: Build unsigned Swiper installers · Mystarsnight
 on:
   push:
     branches: [main]
