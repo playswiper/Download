@@ -136,7 +136,7 @@ function createWindow() {
               buttons: ["OK"]
             });
           }
-        }}}
+        }}
       ]
     }
   ]);
