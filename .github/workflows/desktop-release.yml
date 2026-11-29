@@ -1,5 +1,5 @@
 name: Build native Swiper apps
-run-name: Build unsigned Swiper installers · Mystarsnight
+run-name: Build Swiper game apps · Mystarsnight
 on:
   push:
     branches: [main]
@@ -8,8 +8,9 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: swiper-native-build-v2
+  group: swiper-native-build-v3
   cancel-in-progress: true
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -17,13 +18,39 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with: {channel: stable}
-      - run: cd native && flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android . && flutter pub get
+      - name: Generate native project and package the current game
+        shell: pwsh
+        run: |
+          cd native
+          flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android .
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/playswiper/Swiper/main/index.html" -OutFile "assets/game.html"
+          python -m pip install pillow
+          @'
+          import re, base64
+          from pathlib import Path
+          from PIL import Image
+          svg = Path("assets/swiper-icon.svg").read_text()
+          match = re.search(r"data:image/jpeg;base64,([^\"']+)", svg)
+          if not match:
+              raise SystemExit("Embedded Swiper icon image was not found")
+          raw = base64.b64decode(match.group(1))
+          Path("assets/swiper-icon-source.jpg").write_bytes(raw)
+          image = Image.open("assets/swiper-icon-source.jpg").convert("RGBA")
+          image.thumbnail((1024, 1024), Image.Resampling.LANCZOS)
+          canvas = Image.new("RGBA", (1024, 1024), (0, 0, 0, 255))
+          canvas.alpha_composite(image, ((1024-image.width)//2, (1024-image.height)//2))
+          canvas.save("assets/swiper-icon.png")
+          '@ | python -
+          python -c "from pathlib import Path; p=Path('android/app/src/main/AndroidManifest.xml'); s=p.read_text(); s=s.replace('<manifest xmlns:android=', '<manifest xmlns:android=', 1); marker='<application'; s=s.replace(marker, '<uses-permission android:name=\"android.permission.INTERNET\" />\\n    '+marker, 1); p.write_text(s)"
+          flutter pub get
+          dart run flutter_launcher_icons
       - run: cd native && flutter build windows --release
       - name: Package Windows
         shell: pwsh
         run: Compress-Archive -Path native/build/windows/x64/runner/Release/* -DestinationPath native/Swiper-Windows.zip
       - uses: actions/upload-artifact@v4
         with: {name: windows-native, path: native/Swiper-Windows.zip, if-no-files-found: error}
+
   macos:
     strategy:
       fail-fast: false
@@ -38,7 +65,37 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with: {channel: stable}
-      - run: cd native && flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android . && flutter pub get
+      - name: Generate native project and package the current game
+        run: |
+          cd native
+          flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android .
+          curl -fsSL https://raw.githubusercontent.com/playswiper/Swiper/main/index.html -o assets/game.html
+          python3 -m pip install pillow
+          python3 - <<'PY'
+          import re, base64
+          from pathlib import Path
+          from PIL import Image
+          svg = Path("assets/swiper-icon.svg").read_text()
+          match = re.search(r"data:image/jpeg;base64,([^\"']+)", svg)
+          if not match: raise SystemExit("Embedded Swiper icon image was not found")
+          Path("assets/swiper-icon-source.jpg").write_bytes(base64.b64decode(match.group(1)))
+          im = Image.open("assets/swiper-icon-source.jpg").convert("RGBA")
+          im.thumbnail((1024,1024), Image.Resampling.LANCZOS)
+          out = Image.new("RGBA",(1024,1024),(0,0,0,255))
+          out.alpha_composite(im,((1024-im.width)//2,(1024-im.height)//2))
+          out.save("assets/swiper-icon.png")
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ["macos/Runner/DebugProfile.entitlements","macos/Runner/Release.entitlements"]:
+              p=Path(name)
+              s=p.read_text()
+              if "com.apple.security.network.client" not in s:
+                  s=s.replace("</dict>", "  <key>com.apple.security.network.client</key>\\n  <true/>\\n</dict>")
+                  p.write_text(s)
+          PY
+          flutter pub get
+          dart run flutter_launcher_icons
       - run: cd native && flutter build macos --release
       - name: Package macOS DMG
         run: hdiutil create -volname Swiper -srcfolder native/build/macos/Build/Products/Release/swiper.app -ov -format UDZO native/Swiper-macOS-${{ matrix.arch }}.dmg
@@ -47,32 +104,87 @@ jobs:
           name: "macos-${{ matrix.arch }}"
           path: "native/Swiper-macOS-${{ matrix.arch }}.dmg"
           if-no-files-found: error
+
   linux:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - name: Install Linux dependencies
-        run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
+      - name: Install Linux WebView dependencies
+        run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libwebkit2gtk-4.1-dev
       - uses: subosito/flutter-action@v2
         with: {channel: stable}
-      - run: cd native && flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android . && flutter pub get
+      - name: Generate native project and package the current game
+        run: |
+          cd native
+          flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android .
+          curl -fsSL https://raw.githubusercontent.com/playswiper/Swiper/main/index.html -o assets/game.html
+          python3 -m pip install pillow
+          python3 - <<'PY'
+          import re, base64
+          from pathlib import Path
+          from PIL import Image
+          svg=Path("assets/swiper-icon.svg").read_text()
+          match=re.search(r"data:image/jpeg;base64,([^\"']+)",svg)
+          if not match: raise SystemExit("Embedded Swiper icon image was not found")
+          Path("assets/swiper-icon-source.jpg").write_bytes(base64.b64decode(match.group(1)))
+          im=Image.open("assets/swiper-icon-source.jpg").convert("RGBA")
+          im.thumbnail((1024,1024),Image.Resampling.LANCZOS)
+          out=Image.new("RGBA",(1024,1024),(0,0,0,255))
+          out.alpha_composite(im,((1024-im.width)//2,(1024-im.height)//2))
+          out.save("assets/swiper-icon.png")
+          PY
+          flutter pub get
+          dart run flutter_launcher_icons
       - run: cd native && flutter build linux --release
+      - name: Include Swiper desktop icon
+        run: cp native/assets/swiper-icon.png native/build/linux/x64/release/bundle/swiper.png
       - name: Package Linux
         run: tar -czf native/Swiper-Linux-x64.tar.gz -C native/build/linux/x64/release/bundle .
       - uses: actions/upload-artifact@v4
         with: {name: linux-native, path: native/Swiper-Linux-x64.tar.gz, if-no-files-found: error}
+
   android:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with: {channel: stable}
-      - run: cd native && flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android . && flutter pub get
+      - name: Generate native project and package the current game
+        run: |
+          cd native
+          flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android .
+          curl -fsSL https://raw.githubusercontent.com/playswiper/Swiper/main/index.html -o assets/game.html
+          python3 -m pip install pillow
+          python3 - <<'PY'
+          import re, base64
+          from pathlib import Path
+          from PIL import Image
+          svg=Path("assets/swiper-icon.svg").read_text()
+          match=re.search(r"data:image/jpeg;base64,([^\"']+)",svg)
+          if not match: raise SystemExit("Embedded Swiper icon image was not found")
+          Path("assets/swiper-icon-source.jpg").write_bytes(base64.b64decode(match.group(1)))
+          im=Image.open("assets/swiper-icon-source.jpg").convert("RGBA")
+          im.thumbnail((1024,1024),Image.Resampling.LANCZOS)
+          out=Image.new("RGBA",(1024,1024),(0,0,0,255))
+          out.alpha_composite(im,((1024-im.width)//2,(1024-im.height)//2))
+          out.save("assets/swiper-icon.png")
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("android/app/src/main/AndroidManifest.xml")
+          s=p.read_text()
+          if "android.permission.INTERNET" not in s:
+              s=s.replace("<application", '<uses-permission android:name="android.permission.INTERNET" />\\n    <application', 1)
+              p.write_text(s)
+          PY
+          flutter pub get
+          dart run flutter_launcher_icons
       - run: cd native && flutter build apk --release
       - name: Copy Android APK
         run: cp native/build/app/outputs/flutter-apk/app-release.apk native/Swiper-Android.apk
       - uses: actions/upload-artifact@v4
         with: {name: android-native, path: native/Swiper-Android.apk, if-no-files-found: error}
+
   publish:
     needs: [windows, macos, linux, android]
     runs-on: ubuntu-latest
@@ -94,5 +206,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .gitattributes downloads/
-          git commit -m "Publish native Swiper downloads [skip ci]" || exit 0
+          git commit -m "Publish Swiper game installers [skip ci]" || exit 0
           git push origin main
