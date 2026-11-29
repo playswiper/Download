@@ -24,7 +24,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: windows-native, path: native/Swiper-Windows.zip, if-no-files-found: error}
   macos:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15, arch: arm64}
+          - {os: macos-15-intel, arch: x64}
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -32,7 +38,7 @@ jobs:
       - run: cd native && flutter create --project-name swiper --org com.playswiper --platforms=windows,macos,linux,android . && flutter pub get
       - run: cd native && flutter build macos --release
       - name: Package macOS DMG
-        run: hdiutil create -volname Swiper -srcfolder native/build/macos/Build/Products/Release/swiper.app -ov -format UDZO native/Swiper-macOS.dmg
+        run: hdiutil create -volname Swiper -srcfolder native/build/macos/Build/Products/Release/swiper.app -ov -format UDZO native/Swiper-macOS-${{ matrix.arch }}.dmg
       - uses: actions/upload-artifact@v4
         with: {name: macos-native, path: native/Swiper-macOS.dmg, if-no-files-found: error}
   linux:
@@ -73,7 +79,7 @@ jobs:
         run: |
           set -euo pipefail
           test -s downloads/Swiper-Windows.zip
-          test -s downloads/Swiper-macOS.dmg
+          test -s downloads/Swiper-macOS-arm64.dmg\n          test -s downloads/Swiper-macOS-x64.dmg
           test -s downloads/Swiper-Linux-x64.tar.gz
           test -s downloads/Swiper-Android.apk
           git lfs install
