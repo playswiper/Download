@@ -5,3 +5,12 @@ build/
 .DS_Store
 Thumbs.db
 android/app/src/main/res/mipmap-*/ic_launcher.png
+
+# Flutter native app
+native/.dart_tool/
+native/.flutter-plugins
+native/.flutter-plugins-dependencies
+native/.packages
+native/build/
+native/.metadata
+native/ios/Flutter/Generated.xcconfig
