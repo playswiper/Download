@@ -13,7 +13,7 @@
 [![Linux](https://img.shields.io/badge/Linux-Download-EAC36F?style=for-the-badge&logo=linux&logoColor=08111e)](downloads/Swiper-Linux-x64.AppImage)
 [![Android](https://img.shields.io/badge/Android-Download-77D6A5?style=for-the-badge&logo=android&logoColor=08111e)](downloads/Swiper-Android.apk)
 
-**[Open the full download page](https://playswiper.github.io/Download/)**
+**[Open the download center source](index.html)**
 
 </div>
 
