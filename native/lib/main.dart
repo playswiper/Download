@@ -143,14 +143,20 @@ class PreviewCard extends StatelessWidget {
     ]));
 }
 
-class NativeDock extends StatelessWidget {
+class NativeDock extends StatefulWidget {
   const NativeDock({super.key});
-  Future<void> fullscreen(BuildContext context) async {
+  @override State<NativeDock> createState() => _NativeDockState();
+}
+class _NativeDockState extends State<NativeDock> {
+  bool mobileFullscreen = false;
+  Future<void> fullscreen() async {
     if (!kIsWeb && (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
-      final active = await windowManager.isFullScreen(); await windowManager.setFullScreen(!active);
+      final active = await windowManager.isFullScreen();
+      await windowManager.setFullScreen(!active);
     } else {
-      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-      Future.delayed(const Duration(seconds: 4), () => SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
+      mobileFullscreen = !mobileFullscreen;
+      await SystemChrome.setEnabledSystemUIMode(mobileFullscreen ? SystemUiMode.immersiveSticky : SystemUiMode.edgeToEdge);
+      if (mounted) setState(() {});
     }
   }
   Future<void> exit() async {
@@ -162,14 +168,14 @@ class NativeDock extends StatelessWidget {
       decoration: BoxDecoration(color: const Color(0xE6090D14), border: Border.all(color: const Color(0xFF35465B)),
         borderRadius: BorderRadius.circular(15), boxShadow: const [BoxShadow(color: Color(0x88000000), blurRadius: 26, offset: Offset(0, 10))]),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        TextButton.icon(onPressed: () => fullscreen(context), icon: const Icon(Icons.fullscreen_rounded, size: 17),
-          label: const Text('Full screen'), style: TextButton.styleFrom(foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10))),
+        TextButton.icon(onPressed: fullscreen, icon: const Icon(Icons.fullscreen_rounded, size: 17),
+          label: Text(mobileFullscreen ? 'Exit full screen' : 'Full screen'),
+          style: TextButton.styleFrom(foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10))),
         const SizedBox(width: 4),
         TextButton.icon(onPressed: exit, icon: const Icon(Icons.close_rounded, size: 17), label: const Text('Exit'),
           style: TextButton.styleFrom(foregroundColor: const Color(0xFFFFC4CA), backgroundColor: const Color(0xFF281B21), padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10))),
       ]))));
 }
-
 class PracticeScreen extends StatefulWidget {
   const PracticeScreen({super.key});
   @override State<PracticeScreen> createState() => _PracticeScreenState();
