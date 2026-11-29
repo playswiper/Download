@@ -1,5 +1,7 @@
 import 'dart:io';
 import 'dart:math' as math;
+import 'dart:ui' show FontFeature;
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -185,7 +187,7 @@ class _PracticeScreenState extends State<PracticeScreen> with SingleTickerProvid
   @override void dispose() { ticker.dispose(); super.dispose(); }
   void tick(Duration now) {
     if (!started || paused || over) { last = now; return; }
-    final dt = (last == Duration.zero ? 0.0 : (now - last).inMicroseconds / 1000000).clamp(0.0, .05);
+    final dt = (last == Duration.zero ? 0.0 : (now - last).inMicroseconds / 1000000).clamp(0.0, .05).toDouble();
     last = now; if (dt <= 0) return;
     elapsed += dt; spawn += dt;
     final interval = .9 - math.min(.35, elapsed * .002);
@@ -223,7 +225,7 @@ class _PracticeScreenState extends State<PracticeScreen> with SingleTickerProvid
                 Icon(over ? Icons.bolt_rounded : paused ? Icons.pause_rounded : Icons.swipe_rounded, color: gold, size: 34),
                 const SizedBox(height: 12), Text(over ? 'RUN OVER' : paused ? 'PAUSED' : 'READY?', style: const TextStyle(fontSize: 23, fontWeight: FontWeight.w900, letterSpacing: 1.3)),
                 const SizedBox(height: 8), Text(over ? 'Score  ' + score.toString() : 'Swipe up or down to switch lanes.', style: const TextStyle(color: muted)),
-                const SizedBox(height: 18), FilledButton(onPressed: () => start(reset: true), child: Text(over ? 'TRY AGAIN' : paused ? 'RESUME' : 'START PRACTICE')),
+                const SizedBox(height: 18), FilledButton(onPressed: () => start(reset: over || !started), child: Text(over ? 'TRY AGAIN' : paused ? 'RESUME' : 'START PRACTICE')),
               ]))),
             Positioned(left: 14, right: 14, bottom: 14, child: Row(children: [
               const Text('UPPER LANE', style: TextStyle(color: muted, fontSize: 10, letterSpacing: 1.4)),
