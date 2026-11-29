@@ -1,6 +1,6 @@
 {
   "name": "swiper-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Swiper desktop app with online play and local offline practice",
   "main": "main.cjs",
   "author": "playswiper",
