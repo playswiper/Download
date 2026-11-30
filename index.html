@@ -59,31 +59,7 @@ h1{margin:0;color:#fff;font-size:clamp(29px,5vw,42px);font-weight:700;letter-spa
 <span class="name">Android</span>
 </a>
 </main>
-<style id="swiper-adsterra-style">
-.swiper-adsterra{box-sizing:border-box;display:block;position:relative;width:min(100% - 24px,980px);margin:18px auto;padding:10px 12px;border:1px solid #34445b;border-radius:14px;background:#090d13;color:#c3cedc;text-align:center;clear:both;overflow:visible;isolation:isolate}
-.swiper-adsterra-label{display:block;margin:0 0 5px;color:#f0cc7b;font:700 10px Fredoka,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-.swiper-adsterra-warning{display:block;margin:0 auto 8px;max-width:700px;color:#e5b879;font:500 10px/1.4 Fredoka,system-ui,sans-serif}
-.swiper-adsterra-slot{display:flex;align-items:center;justify-content:center;width:320px;max-width:100%;min-height:50px;margin:0 auto;overflow:visible}
-.swiper-adsterra-slot iframe{display:block;max-width:100%;border:0}
-@media(max-width:420px){.swiper-adsterra{padding:9px 7px;margin:14px auto}.swiper-adsterra-warning{font-size:9px}}
 
-.swiper-ad-info{display:inline-grid;place-items:center;width:21px;height:21px;min-width:21px;padding:0;margin:0 0 0 5px;border:1px solid #8b744d;border-radius:50%;background:#171b22;color:#f3cf86;font:700 12px/1 Fredoka,system-ui,sans-serif;cursor:pointer;vertical-align:middle}
-.swiper-ad-info:hover,.swiper-ad-info:focus-visible{background:#302719;outline:2px solid #d6ae67;outline-offset:2px}
-.swiper-adsterra-warning[hidden]{display:none!important}
-.swiper-adsterra-warning{padding:7px 9px;border:1px solid #665438;border-radius:8px;background:#17140f}
-</style>
-<script id="swiper-adsterra-loader">
-(()=>{if(window.__swiperAdsterraLoaded)return;window.__swiperAdsterraLoaded=true;
-document.addEventListener('click',event=>{const button=event.target.closest('.swiper-ad-info');if(!button)return;const warning=button.parentElement.querySelector('.swiper-adsterra-warning');if(!warning)return;const open=warning.hidden;warning.hidden=!open;button.setAttribute('aria-expanded',String(open));});
-const warning="Third-party ads - external advertisers are not verified by Swiper - be cautious with downloads, offers, payment requests, and personal information",key='2313201feb92773bca3c23f1e7c1f220';
-const make=()=>{const section=document.createElement('aside');section.className='swiper-adsterra';section.setAttribute('aria-label','Third-party advertisement');section.innerHTML='<span class="swiper-adsterra-label">ADVERTISEMENT - THIRD-PARTY CONTENT</span><button class="swiper-ad-info" type="button" aria-label="Ad safety information" aria-expanded="false">i</button><span class="swiper-adsterra-warning" hidden></span><div class="swiper-adsterra-slot"></div>';section.querySelector('.swiper-adsterra-warning').textContent=warning;return section};
-const main=document.querySelector('main'),header=document.querySelector('header'),footer=document.querySelector('footer');
-const top=make(),bottom=make();
-if(header&&header.parentNode)header.insertAdjacentElement('afterend',top);else if(main)main.insertAdjacentElement('beforebegin',top);else document.body.insertBefore(top,document.body.firstChild);
-if(footer&&footer.parentNode)footer.insertAdjacentElement('beforebegin',bottom);else document.body.appendChild(bottom);
-const load=slot=>new Promise(resolve=>{const config=document.createElement('script');config.text='window.atOptions={key:'+JSON.stringify(key)+',format:"iframe",height:50,width:320,params:{}};';slot.appendChild(config);const script=document.createElement('script');let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);resolve(ok)};const timer=setTimeout(()=>finish(false),10000);script.async=false;script.setAttribute('data-cfasync','false');script.onload=()=>finish(true);script.onerror=()=>finish(false);script.src='https://bauval.org/22/'+key;slot.appendChild(script)});
-(async()=>{await load(top.querySelector('.swiper-adsterra-slot'));await new Promise(r=>setTimeout(r,900));await load(bottom.querySelector('.swiper-adsterra-slot'))})();
-})();
-</script>
+
 </body>
 </html>
